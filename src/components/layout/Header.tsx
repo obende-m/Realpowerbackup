@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
-import { ArrowRight, Mail, Phone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Mail, Phone } from "@/components/ui/glyphs";
 
 import { company, navigation } from "@/content/site";
 import { WhatsAppGlyph, WhatsAppLink } from "@/components/ui/primitives";

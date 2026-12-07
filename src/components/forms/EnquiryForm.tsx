@@ -4,7 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
-import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
+import { AlertCircle, CheckCircle2 } from "@/components/ui/glyphs";
 
 import {
   contactMethods,
@@ -102,7 +103,7 @@ export function EnquiryForm() {
         role="status"
         aria-live="polite"
       >
-        <CheckCircle2 className="size-10 text-forest-800" strokeWidth={1.6} aria-hidden="true" />
+        <CheckCircle2 className="size-10 text-forest-800" aria-hidden="true" />
         <h3 className="mt-5 text-2xl font-bold tracking-[-0.02em] text-forest-800">Thank you. Your enquiry has been sent.</h3>
         <p className="mt-3 max-w-lg text-ink/80">
           Our team will review your requirements and contact you shortly. For anything urgent, call{" "}

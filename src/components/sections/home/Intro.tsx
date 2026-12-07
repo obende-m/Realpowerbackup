@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Check } from "lucide-react";
+import { Check } from "@/components/ui/glyphs";
 
 import { MaskReveal, Reveal } from "@/components/motion/Reveal";
 import { ButtonLink, Eyebrow } from "@/components/ui/primitives";
@@ -64,7 +64,7 @@ export function Intro() {
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {points.map((point) => (
               <li key={point} className="flex gap-3 border-t border-line pt-3 text-[0.95rem] leading-snug text-ink/85">
-                <Check className="mt-0.5 size-4 shrink-0 text-leaf-500" strokeWidth={2.4} aria-hidden="true" />
+                <Check className="mt-0.5 size-4 shrink-0 text-leaf-500" aria-hidden="true" />
                 {point}
               </li>
             ))}

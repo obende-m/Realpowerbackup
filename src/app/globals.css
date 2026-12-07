@@ -295,23 +295,19 @@ blockquote,
   }
 }
 
-/* Solid square icon tile */
+/* Solid icon, no box: large leaf-green symbol that lifts and turns gold on hover */
 @utility icon-tile {
   display: inline-flex;
   flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 12px;
-  background: var(--color-forest-800);
-  color: var(--color-solar-400);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 10px 20px -14px rgba(6, 51, 31, 0.7);
-  transition: transform 0.4s var(--ease-out-soft), background-color 0.4s, color 0.4s;
+  color: var(--color-leaf-500);
+  transition: transform 0.4s var(--ease-out-soft), color 0.4s;
+  & svg {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
   :where(.group):hover & {
-    transform: translateY(-2px) rotate(-4deg);
-    background: var(--color-solar-500);
-    color: var(--color-forest-950);
+    transform: translateY(-3px);
+    color: var(--color-solar-500);
   }
 }
 
@@ -320,3 +316,4 @@ blockquote,
     display: none;
   }
 }
+

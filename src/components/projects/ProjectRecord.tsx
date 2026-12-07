@@ -4,7 +4,8 @@ import { useState } from "react";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { MapPin } from "@/components/ui/glyphs";
 
 import { Icon, type AnyIconName } from "@/components/ui/Icon";
 import { projects, projectSectors, sectorLabel, type ProjectSector } from "@/content/projects";

@@ -1,4 +1,5 @@
-import { MapPin } from "lucide-react";
+
+import { MapPin } from "@/components/ui/glyphs";
 
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink, Eyebrow } from "@/components/ui/primitives";

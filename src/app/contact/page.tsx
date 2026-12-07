@@ -1,5 +1,6 @@
 import { Suspense } from "react";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Mail, MapPin, Phone } from "@/components/ui/glyphs";
 
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { Reveal } from "@/components/motion/Reveal";
@@ -47,8 +48,8 @@ export default function ContactPage() {
               <h2 className="text-xl font-bold tracking-[-0.02em]">Speak to us directly</h2>
               <ul className="mt-6 space-y-5">
                 <li className="flex gap-4">
-                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-white/10">
-                    <Phone className="size-5 text-solar-400" aria-hidden="true" />
+                  <span className="inline-flex shrink-0 pt-0.5">
+                    <Phone className="size-7 text-solar-400" aria-hidden="true" />
                   </span>
                   <div>
                     <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-white/60">Phone</p>
@@ -60,8 +61,8 @@ export default function ContactPage() {
                   </div>
                 </li>
                 <li className="flex gap-4">
-                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-white/10">
-                    <Mail className="size-5 text-solar-400" aria-hidden="true" />
+                  <span className="inline-flex shrink-0 pt-0.5">
+                    <Mail className="size-7 text-solar-400" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-white/60">Email</p>
@@ -71,8 +72,8 @@ export default function ContactPage() {
                   </div>
                 </li>
                 <li className="flex gap-4">
-                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-white/10">
-                    <MapPin className="size-5 text-solar-400" aria-hidden="true" />
+                  <span className="inline-flex shrink-0 pt-0.5">
+                    <MapPin className="size-7 text-solar-400" aria-hidden="true" />
                   </span>
                   <div>
                     <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-white/60">Office</p>

@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { BadgeCheck, Quote } from "lucide-react";
+
+import { BadgeCheck, Quote } from "@/components/ui/glyphs";
 
 import { MaskReveal, Reveal } from "@/components/motion/Reveal";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -183,7 +184,7 @@ export default function AboutPage() {
             <Eyebrow>Leadership</Eyebrow>
             {/* When a portrait of the Managing Director is supplied, add it above the name in this card. */}
             <div className="group mt-8 rounded-[var(--radius-card)] bg-forest-800 p-8 text-white sm:p-10">
-              <span className="icon-tile !bg-solar-500 !text-forest-950">
+              <span className="icon-tile !text-solar-400">
                 <Icon name="users" className="size-6" />
               </span>
               <p className="mt-8 font-mono text-xs uppercase tracking-[0.16em] text-solar-400">{company.managingDirector.role}</p>
@@ -207,7 +208,7 @@ export default function AboutPage() {
               expertise in renewable energy technology.
             </p>
             <div className="mt-8 flex gap-4 rounded-[var(--radius-card)] bg-leaf-100 p-6">
-              <BadgeCheck className="mt-0.5 size-7 shrink-0 text-forest-800" strokeWidth={1.7} aria-hidden="true" />
+              <BadgeCheck className="mt-0.5 size-7 shrink-0 text-forest-800" aria-hidden="true" />
               <p className="text-[0.98rem] text-ink/85">
                 Our <strong className="text-forest-800">Lead Design Engineer is certified by the Council for the Regulation of
                 Engineering in Nigeria (COREN)</strong>, and our technical personnel train continuously to keep pace with new

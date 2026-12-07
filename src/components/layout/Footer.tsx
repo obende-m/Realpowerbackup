@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Mail, MapPin, Phone } from "@/components/ui/glyphs";
 
 import { company, mapLink, navigation } from "@/content/site";
 import { serviceCategories } from "@/content/services";

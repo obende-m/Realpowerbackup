@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Check } from "@/components/ui/glyphs";
 
 import { MaskReveal, Reveal } from "@/components/motion/Reveal";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -64,7 +65,7 @@ export default function ServicesPage() {
             <div className="wrap">
               <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
                 <Reveal className={`lg:col-span-6 ${flip ? "lg:order-2" : ""}`}>
-                  <span className="icon-tile !size-14 !rounded-2xl">
+                  <span className="icon-tile [&_svg]:!size-14">
                     <Icon name={cat.icon} className="size-7" />
                   </span>
                   <h2 id={`${cat.id}-title`} className="h-section mt-6 text-forest-800">
@@ -75,7 +76,7 @@ export default function ServicesPage() {
                     {cat.benefits.map((b) => (
                       <li key={b} className="flex gap-3 text-ink/85">
                         <span className="mt-1 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-leaf-100">
-                          <Check className="size-3 text-forest-800" strokeWidth={3} aria-hidden="true" />
+                          <Check className="size-3 text-forest-800" aria-hidden="true" />
                         </span>
                         {b}
                       </li>

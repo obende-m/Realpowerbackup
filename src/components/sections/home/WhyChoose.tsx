@@ -62,7 +62,7 @@ export function WhyChoose() {
               />
             </MaskReveal>
             <Reveal className="group flex items-start gap-5 rounded-[var(--radius-card)] bg-forest-800 p-6 text-white sm:p-7">
-              <span className="icon-tile !bg-solar-500 !text-forest-950">
+              <span className="icon-tile !text-solar-400">
                 <Icon name="badge-check" className="size-6" />
               </span>
               <div>
