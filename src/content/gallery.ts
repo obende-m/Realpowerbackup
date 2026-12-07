@@ -78,6 +78,10 @@ export const photos = {
     "Seven solar panels in two rows on a stone-coated pitched roof"),
   longArray: p("rooftop-long-array", 780, 1040, "rooftop", "Twin-row roof array",
     "Two long rows of solar panels on either side of a roof valley"),
+  teamInstalling: p("rooftop-team-fitting-panels", 1340, 768, "rooftop", "Installing roof panels",
+    "Two technicians fixing solar panels in place on a tiled roof"),
+  engineerOnArray: p("rooftop-engineer-on-roof-array", 864, 1152, "rooftop", "Engineer on a roof array",
+    "An engineer standing at the top of a large pitched-roof solar array"),
 } satisfies Record<string, Photo>;
 
 /** Order used by the project gallery. */

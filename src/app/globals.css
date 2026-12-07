@@ -274,18 +274,18 @@ blockquote,
     background-size: 250% 100%;
     background-position: 130% 0;
     opacity: 0;
-    @media (hover: hover) {
-      -webkit-mask: var(--logo-mask) center / contain no-repeat;
-      mask: var(--logo-mask) center / contain no-repeat;
-    }
+    -webkit-mask: var(--logo-mask) center / contain no-repeat;
+    mask: var(--logo-mask) center / contain no-repeat;
   }
   &:hover .logo-img,
-  &:focus-visible .logo-img {
+  &:focus-visible .logo-img,
+  &[data-play] .logo-img {
     transform: translateY(-1px) scale(1.035);
     filter: saturate(1.15) drop-shadow(0 6px 14px rgba(10, 69, 39, 0.18));
   }
   &:hover .logo-sheen,
-  &:focus-visible .logo-sheen {
+  &:focus-visible .logo-sheen,
+  &[data-play] .logo-sheen {
     animation: logo-sheen 1.15s cubic-bezier(0.45, 0, 0.25, 1) forwards;
   }
 }

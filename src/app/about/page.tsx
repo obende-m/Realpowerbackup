@@ -36,8 +36,8 @@ export default function AboutPage() {
         title="Engineering dependable power"
         accent="since 2007."
         lede="A Nigerian power technology and renewable energy company, delivering professionally designed, adequately sized and efficiently installed solar and power backup systems."
-        photo={photos.courtyard}
-        photoPosition="40% 50%"
+        photo={photos.teamInstalling}
+        photoPosition="50% 35%"
       />
 
       {/* Company overview */}

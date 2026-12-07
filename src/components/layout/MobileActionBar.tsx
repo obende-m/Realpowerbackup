@@ -9,38 +9,32 @@ import { WhatsAppGlyph } from "@/components/ui/primitives";
 import { company, whatsappLink } from "@/content/site";
 
 /**
- * Phones only: quote, call and WhatsApp in the thumb zone once the first screen
- * has scrolled away. It steps aside while the page's own call-to-action band or
- * the footer is on screen, so the same three actions never show twice.
+ * Phones only: quote, call and WhatsApp in the thumb zone. It rises as soon as the
+ * visitor starts scrolling down a page and stays to the end. A new page starts
+ * without it until the visitor scrolls again.
  */
 export function MobileActionBar() {
   const pathname = usePathname();
-  const [pastHero, setPastHero] = useState(false);
-  const [ctaInView, setCtaInView] = useState(false);
+  const [visible, setVisible] = useState(false);
+
+  // A new page starts with the bar hidden.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setVisible(false);
+  }
 
   useEffect(() => {
-    const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    const targets = [...document.querySelectorAll('section[aria-labelledby="cta-title"], footer')];
-    const seen = new Set<Element>();
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) seen.add(e.target);
-        else seen.delete(e.target);
+    const onScroll = () => {
+      if (window.scrollY > 24) {
+        setVisible(true);
+        window.removeEventListener("scroll", onScroll);
       }
-      setCtaInView(seen.size > 0);
-    });
-    targets.forEach((t) => io.observe(t));
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      io.disconnect();
     };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  const visible = pastHero && !ctaInView;
   const phone = company.phones[0];
 
   return (

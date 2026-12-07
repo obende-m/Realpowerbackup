@@ -22,8 +22,8 @@ export default function ProjectsPage() {
         crumb="Projects"
         title="Installed, commissioned"
         accent="and maintained."
-        photo={photos.estateArray}
-        photoPosition="50% 60%"
+        photo={photos.engineerOnArray}
+        photoPosition="50% 12%"
         lede="Solar and backup power for national institutions, international organisations, communities, schools and homes. These are some of the projects behind our record."
       >
         <dl className="mt-8 grid grid-cols-3 gap-6 border-t border-forest-800/15 pt-6">

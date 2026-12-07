@@ -71,7 +71,7 @@ export function Header() {
         }`}
       >
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
-          <Logo className="h-11 w-auto sm:h-[3.25rem]" priority light={overPhoto} />
+          <Logo className="h-11 w-auto sm:h-[3.25rem]" priority light={overPhoto} onNavigate={() => setOpen(false)} />
 
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-1 xl:gap-2">

@@ -1,7 +1,7 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
-import { useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { animate, useReducedMotion, useScroll, useTransform } from "motion/react";
 import * as m from "motion/react-m";
 
 type ScrollRailProps = {
@@ -23,6 +23,7 @@ function subscribe(cb: () => void) {
 /**
  * On phones, the cards sit in one row that pins on screen and slides sideways
  * as the visitor scrolls down; once the last card is in view the page carries on.
+ * A sideways swipe on the row moves it too (and the page with it, so both stay in step).
  * From the sm breakpoint up, and under reduced motion, it is a plain list
  * (reduced motion keeps a native swipe row on phones).
  */
@@ -95,11 +96,76 @@ function PinnedRow({ children, label, lead }: { children: React.ReactNode; label
   });
   const x = useTransform(scrollYProgress, (p) => -p * size.distance);
 
+  // Sideways swipe: the row's position is driven by page scroll, so a swipe scrolls the page
+  // by the same amount. Vertical gestures stay with the browser (touch-action: pan-y).
+  const drag = useRef<{ id: number; x0: number; y0: number; s0: number; min: number; max: number; on: boolean; moved: boolean; t: number; lx: number; v: number } | null>(null);
+  const fling = useRef<{ stop: () => void } | null>(null);
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType === "mouse") return;
+    const outer = outerRef.current;
+    if (!outer) return;
+    fling.current?.stop();
+    const min = outer.getBoundingClientRect().top + window.scrollY - size.top;
+    drag.current = { id: e.pointerId, x0: e.clientX, y0: e.clientY, s0: window.scrollY, min, max: min + size.distance, on: false, moved: false, t: e.timeStamp, lx: e.clientX, v: 0 };
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    const dx = e.clientX - d.x0;
+    const dy = e.clientY - d.y0;
+    if (!d.on) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+      // Only while the row is pinned; elsewhere a sideways swipe would jump the page.
+      if (d.s0 < d.min - 4 || d.s0 > d.max + 4) {
+        drag.current = null;
+        return;
+      }
+      d.on = true;
+      d.moved = true;
+    }
+    const dt = Math.max(1, e.timeStamp - d.t);
+    d.v = (d.lx - e.clientX) / dt; // px per ms, positive = towards later cards
+    d.t = e.timeStamp;
+    d.lx = e.clientX;
+    window.scrollTo(0, Math.min(d.max, Math.max(d.min, d.s0 - dx)));
+  };
+  const onPointerEnd = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    drag.current = d.moved ? { ...d, on: false, id: -1 } : null;
+    if (!d.on) return;
+    const from = window.scrollY;
+    const to = Math.min(d.max, Math.max(d.min, from + d.v * 280));
+    if (Math.abs(to - from) > 2) {
+      fling.current = animate(from, to, { duration: 0.6, ease: [0.16, 1, 0.3, 1], onUpdate: (y) => window.scrollTo(0, y) });
+    }
+  };
+  // A swipe that started on a card link must not also open it.
+  const onClickCapture = (e: React.MouseEvent) => {
+    if (drag.current?.moved) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    drag.current = null;
+  };
+  useEffect(() => () => fling.current?.stop(), []);
+
   return (
     <div ref={outerRef} className="relative" style={{ height: size.box ? size.box + size.distance : undefined }}>
       <div ref={boxRef} className="sticky mx-[calc(var(--gutter)*-1)] overflow-x-clip" style={{ top: size.top }}>
         {lead && <div className="mb-4 px-[var(--gutter)]">{lead}</div>}
-        <m.ul ref={listRef} aria-label={label} style={{ x }} className="flex gap-3 px-[var(--gutter)] [&>*]:w-[84%] [&>*]:shrink-0">
+        <m.ul
+          ref={listRef}
+          aria-label={label}
+          style={{ x, touchAction: "pan-y" }}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd}
+          onClickCapture={onClickCapture}
+          className="flex gap-3 px-[var(--gutter)] [&>*]:w-[84%] [&>*]:shrink-0"
+        >
           {children}
         </m.ul>
         <div aria-hidden="true" className="mx-[var(--gutter)] mt-5 h-[3px] overflow-hidden rounded-full bg-line">
