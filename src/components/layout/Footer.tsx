@@ -22,11 +22,10 @@ export async function Footer() {
             Powering Homes, Empowering Businesses,{" "}
             <span className="text-leaf-500">Sustaining the Future.</span>
           </p>
- 
         </div>
 
-        <div className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="sm:col-span-2 lg:col-span-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-14 lg:grid-cols-12">
+          <div className="col-span-2 lg:col-span-4">
             <Logo className="h-12 w-auto" />
             <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-slate">
               Solar power, inverter, UPS and electrical engineering for homes, businesses, institutions and industry
@@ -60,9 +59,9 @@ export async function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="col-span-2 border-t border-line pt-10 lg:col-span-3 lg:border-t-0 lg:pt-0">
             <h2 className="eyebrow text-slate">Contact</h2>
-            <ul className="mt-5 space-y-4 text-[0.95rem]">
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-6 text-[0.95rem] lg:grid-cols-1 lg:gap-y-4">
               <li className="flex gap-3">
                 <Phone className="mt-1 size-4 shrink-0 text-leaf-600" aria-hidden="true" />
                 <span className="flex flex-col">
@@ -74,13 +73,13 @@ export async function Footer() {
                   <span className="text-[0.82rem] text-slate">Both numbers: calls &amp; WhatsApp</span>
                 </span>
               </li>
-              <li className="flex gap-3">
+              <li className="col-span-2 flex gap-3 max-lg:order-3 lg:col-span-1">
                 <Mail className="mt-1 size-4 shrink-0 text-leaf-600" aria-hidden="true" />
                 <a href={`mailto:${company.email}`} className="link-draw break-all text-ink/85 hover:text-forest-800">
                   {company.email}
                 </a>
               </li>
-              <li className="flex gap-3">
+              <li className="flex gap-3 max-lg:order-2">
                 <MapPin className="mt-1 size-4 shrink-0 text-leaf-600" aria-hidden="true" />
                 <a href={mapLink} target="_blank" rel="noopener noreferrer" className="group text-ink/85 hover:text-forest-800">
                   {company.address.lines.map((l) => (
@@ -88,9 +87,9 @@ export async function Footer() {
                       {l}
                     </span>
                   ))}
-                  <span className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-leaf-600">
+                  <span className="mt-1 block text-sm font-semibold text-leaf-600">
                     Open in Google Maps
-                    <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                    <ArrowUpRight className="ml-1 inline size-3.5 align-[-0.15em] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
                 </a>
               </li>
@@ -98,11 +97,11 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-line py-7 pb-24 text-[0.82rem] text-slate sm:flex-row sm:gap-6 sm:pb-8">
+        <div className="flex items-start justify-between gap-6 border-t border-line py-7 pb-24 text-[0.82rem] text-slate sm:pb-8 sm:pr-20">
           <p>
             © {year} {company.legalName}. All rights reserved.
           </p>
-          <p className="font-mono tracking-wide">CAC {company.rcNumber}</p>
+          <p className="shrink-0 text-right font-mono tracking-wide">CAC {company.rcNumber}</p>
         </div>
       </div>
     </footer>
