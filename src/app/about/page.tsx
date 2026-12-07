@@ -7,7 +7,6 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { Timeline } from "@/components/sections/about/Timeline";
 import { Icon, type AnyIconName } from "@/components/ui/Icon";
-import { Eyebrow } from "@/components/ui/primitives";
 import { photos } from "@/content/gallery";
 import { company } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
@@ -34,7 +33,6 @@ export default function AboutPage() {
     <>
       <PageHero
         crumb="About Us"
-        eyebrow="About Real Power"
         title="Engineering dependable power"
         accent="since 2007."
         lede="A Nigerian power technology and renewable energy company, delivering professionally designed, adequately sized and efficiently installed solar and power backup systems."
@@ -46,8 +44,7 @@ export default function AboutPage() {
       <section aria-labelledby="overview-title" className="section-y bg-white">
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <Eyebrow>Company overview</Eyebrow>
-            <h2 id="overview-title" className="h-section mt-5 text-forest-800">
+            <h2 id="overview-title" className="h-section text-forest-800">
               One of Nigeria’s trusted names in power backup and solar.
             </h2>
           </Reveal>
@@ -81,10 +78,7 @@ export default function AboutPage() {
           </h2>
           <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
             <Reveal>
-              <p className="eyebrow flex items-center gap-3 text-solar-400">
-                <span className="tick" aria-hidden="true" />
-                Our vision
-              </p>
+              <h3 className="font-display text-[1.6rem] font-bold leading-none text-solar-400">Our vision</h3>
               <p className="font-display mt-6 text-[clamp(1.45rem,2.3vw,2rem)] font-semibold leading-[1.3] tracking-[-0.02em]">
                 To become the foremost provider of high-quality, innovative, and cost-effective solar energy systems and
                 power solutions in Nigeria and Africa, delivering clean, reliable, and environmentally sustainable energy
@@ -92,10 +86,7 @@ export default function AboutPage() {
               </p>
             </Reveal>
             <Reveal delay={0.12} className="lg:border-l lg:border-white/12 lg:pl-20">
-              <p className="eyebrow flex items-center gap-3 text-solar-400">
-                <span className="tick" aria-hidden="true" />
-                Our mission
-              </p>
+              <h3 className="font-display text-[1.6rem] font-bold leading-none text-solar-400">Our mission</h3>
               <p className="mt-6 text-[1.1rem] leading-relaxed text-white/90">
                 At {company.legalName}, our mission is to contribute to the growth and development of the renewable energy
                 industry by providing efficient, reliable, and sustainable power solutions that enhance productivity,
@@ -115,7 +106,6 @@ export default function AboutPage() {
       <section aria-labelledby="philosophy-title" className="section-y bg-white">
         <div className="wrap grid items-center gap-14 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <Eyebrow>Our philosophy</Eyebrow>
             <h2 id="philosophy-title" className="sr-only">
               Our philosophy
             </h2>
@@ -144,8 +134,7 @@ export default function AboutPage() {
       <section aria-labelledby="values-title" className="section-y bg-paper">
         <div className="wrap">
           <Reveal className="max-w-2xl">
-            <Eyebrow>Business standards</Eyebrow>
-            <h2 id="values-title" className="h-section mt-5 text-forest-800">
+            <h2 id="values-title" className="h-section text-forest-800">
               The values behind every installation.
             </h2>
             <p className="lede mt-5">
@@ -187,16 +176,15 @@ export default function AboutPage() {
       <section aria-labelledby="team-title" className="section-y bg-white">
         <div className="wrap grid gap-14 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <Eyebrow>Leadership</Eyebrow>
             {/* When a portrait of the Managing Director is supplied, add it above the name in this card. */}
-            <div className="group mt-8 rounded-[var(--radius-card)] bg-forest-800 p-8 text-white sm:p-10">
+            <div className="group rounded-[var(--radius-card)] bg-forest-800 p-8 text-white sm:p-10">
               <span className="icon-tile !text-solar-400">
                 <Icon name="users" className="size-6" />
               </span>
-              <p className="mt-8 font-mono text-xs uppercase tracking-[0.16em] text-solar-400">{company.managingDirector.role}</p>
-              <h3 className="mt-2 text-[clamp(1.6rem,2.4vw,2rem)] font-bold leading-tight tracking-[-0.025em]">
+              <h3 className="mt-8 text-[clamp(1.6rem,2.4vw,2rem)] font-bold leading-tight tracking-[-0.025em]">
                 {company.managingDirector.name}
               </h3>
+              <p className="mt-1 text-[0.98rem] font-semibold text-solar-400">{company.managingDirector.role}</p>
               <p className="mt-5 border-t border-white/12 pt-5 text-[0.98rem] leading-relaxed text-white/80">
                 Engr. Christopher Tunde Olaniran leads {company.legalName} as Managing Director, guiding the company’s
                 engineering direction, project delivery and client relationships.
@@ -205,8 +193,7 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
-            <Eyebrow>Our team</Eyebrow>
-            <h2 id="team-title" className="h-section mt-5 text-forest-800">
+            <h2 id="team-title" className="h-section text-forest-800">
               Engineers, technicians and project managers.
             </h2>
             <p className="lede mt-6">
@@ -238,7 +225,7 @@ export default function AboutPage() {
       <CtaBand
         title="Work with an experienced engineering team."
         body="Tell us about your home, business or facility and we will recommend a power solution sized for it."
-        action="Request a Consultation"
+        action="Request a Quote"
         photo={photos.ridge}
       />
     </>

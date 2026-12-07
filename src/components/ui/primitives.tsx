@@ -3,15 +3,6 @@ import { ArrowRight } from "lucide-react";
 
 import { whatsappLink } from "@/content/site";
 
-export function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
-  return (
-    <p className={`eyebrow flex items-center gap-3 ${light ? "text-leaf-300" : "text-leaf-600"}`}>
-      <span className="tick" aria-hidden="true" />
-      {children}
-    </p>
-  );
-}
-
 type ButtonLinkProps = {
   href: string;
   children: React.ReactNode;

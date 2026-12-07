@@ -17,7 +17,7 @@ const stats = [
   },
   {
     to: company.founded,
-    from: 1990,
+    static: true,
     suffix: "",
     label: "Established",
     note: `Founded as ${company.formerName}.`,
@@ -43,7 +43,7 @@ export function Stats() {
               <dt className="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-leaf-300">{s.label}</dt>
               <dd className="mt-4">
                 <span className="font-display block text-[clamp(3.6rem,7vw,6.2rem)] font-bold leading-none tracking-[-0.035em]">
-                  <Counter to={s.to} from={s.from} suffix={s.suffix} />
+                  {"static" in s ? s.to : <Counter to={s.to} suffix={s.suffix} />}
                 </span>
                 <span className="mt-4 block max-w-[18rem] text-[0.95rem] text-white/70">{s.note}</span>
               </dd>

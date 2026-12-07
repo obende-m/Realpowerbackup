@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-07T12:38:35.360Z",
+        "reason": "assistant judgement: Arial is the email-safe font in the internal enquiry notification email (src/lib/mailer.ts), not site UI"
+      }
+    ]
+  }
+}

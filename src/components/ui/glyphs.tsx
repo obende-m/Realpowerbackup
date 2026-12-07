@@ -6,6 +6,7 @@ import {
   CheckCircle as PhCheckCircle,
   Check as PhCheck,
   Envelope,
+  Handshake as PhHandshake,
   MapPin as PhMapPin,
   Phone as PhPhone,
   Quotes,
@@ -28,3 +29,4 @@ export const CheckCircle2 = make(PhCheckCircle);
 export const AlertCircle = make(WarningCircle);
 export const BadgeCheck = make(SealCheck);
 export const Quote = make(Quotes);
+export const Handshake = make(PhHandshake);

@@ -258,7 +258,7 @@ const aria = (name: EnquiryField, errors: Errors) => ({
 });
 
 const inputCls = (error?: string) =>
-  `w-full rounded-xl border bg-white px-4 py-3.5 text-[1rem] text-ink placeholder:text-mist/80 transition-[border-color,box-shadow] duration-200 focus:outline-none focus:ring-4 ${
+  `w-full rounded-xl border bg-white px-4 py-3.5 text-[1rem] text-ink placeholder:text-mist transition-[border-color,box-shadow] duration-200 focus:outline-none focus:ring-4 ${
     error
       ? "border-red-400 focus:border-red-500 focus:ring-red-100"
       : "border-line hover:border-forest-800/40 focus:border-forest-800 focus:ring-leaf-100"

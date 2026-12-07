@@ -10,7 +10,6 @@ import type { Photo } from "@/content/gallery";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 type PageHeroProps = {
-  eyebrow: string;
   title: string;
   accent?: string;
   lede: string;
@@ -21,7 +20,7 @@ type PageHeroProps = {
 };
 
 /** Shared header for inner pages: breadcrumb, headline and an optional photograph. */
-export function PageHero({ eyebrow, title, accent, lede, crumb, photo, photoPosition = "50% 50%", children }: PageHeroProps) {
+export function PageHero({ title, accent, lede, crumb, photo, photoPosition = "50% 50%", children }: PageHeroProps) {
   return (
     <section aria-labelledby="page-title" className="relative overflow-hidden bg-paper pt-[calc(var(--header-h)+2rem)] sm:pt-[calc(var(--header-h)+3rem)]">
       <div className="wrap pb-14 sm:pb-20">
@@ -43,16 +42,7 @@ export function PageHero({ eyebrow, title, accent, lede, crumb, photo, photoPosi
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
           <div className="lg:col-span-7">
-            <m.p
-              className="eyebrow flex items-center gap-3 text-leaf-600"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease }}
-            >
-              <span className="tick" aria-hidden="true" />
-              {eyebrow}
-            </m.p>
-            <h1 id="page-title" className="mt-5 text-[clamp(2.9rem,6.2vw,5.4rem)] font-bold leading-[0.96] tracking-[-0.03em] text-forest-800">
+            <h1 id="page-title" className="text-[clamp(2.7rem,5.4vw,4.75rem)] font-bold leading-[0.96] tracking-[-0.03em] text-forest-800">
               <span className="block overflow-hidden pb-[0.06em]">
                 <m.span className="block" initial={{ y: "105%" }} animate={{ y: "0%" }} transition={{ duration: 0.95, delay: 0.08, ease }}>
                   {title}

@@ -33,7 +33,6 @@ export default function ServicesPage() {
     <>
       <PageHero
         crumb="Services"
-        eyebrow="Our services"
         title="Every part of your power system,"
         accent="handled by one team."
         lede="Design, supply, installation, maintenance and repair across four service areas, from a single home inverter to institutional solar projects."
@@ -91,7 +90,7 @@ export default function ServicesPage() {
 
                 {cat.photo && (
                   <MaskReveal
-                    className={`group relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] lg:col-span-6 lg:aspect-[5/4] ${
+                    className={`group relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] max-sm:hidden lg:col-span-6 lg:aspect-[5/4] ${
                       flip ? "lg:order-1" : ""
                     }`}
                   >
@@ -106,8 +105,19 @@ export default function ServicesPage() {
                 )}
               </div>
 
-              <div className="mt-14">
-                <ScrollRail label={`${cat.title}: what is included`} className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+              <div className="mt-10 sm:mt-14">
+                <ScrollRail
+                  label={`${cat.title}: what is included`}
+                  className="grid grid-cols-2 gap-4 lg:grid-cols-3"
+                  lead={
+                    cat.photo && (
+                      // Phones: the section photo pins with its cards instead of sitting alone above them
+                      <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] bg-forest-900">
+                        <Image src={cat.photo.src} alt={cat.photo.alt} fill sizes="100vw" className="object-cover" />
+                      </div>
+                    )
+                  }
+                >
                 {cat.items.map((item, i) => (
                   <Reveal
                     as="li"

@@ -9,6 +9,8 @@ type ScrollRailProps = {
   /** Layout classes for tablet and desktop, where the rail is an ordinary grid. */
   className?: string;
   label: string;
+  /** Phones only: content pinned above the row (e.g. a photo slideshow), so the pinned screen is full. */
+  lead?: React.ReactNode;
 };
 
 const phone = "(max-width: 639.98px)";
@@ -24,7 +26,7 @@ function subscribe(cb: () => void) {
  * From the sm breakpoint up, and under reduced motion, it is a plain list
  * (reduced motion keeps a native swipe row on phones).
  */
-export function ScrollRail({ children, className = "", label }: ScrollRailProps) {
+export function ScrollRail({ children, className = "", label, lead }: ScrollRailProps) {
   const isPhone = useSyncExternalStore(subscribe, () => window.matchMedia(phone).matches, () => false);
   const reduce = useReducedMotion();
 
@@ -37,18 +39,25 @@ export function ScrollRail({ children, className = "", label }: ScrollRailProps)
   }
   if (reduce) {
     return (
+      <>
+      {lead && <div className="mb-5">{lead}</div>}
       <ul
         aria-label={label}
         className="no-scrollbar mx-[calc(var(--gutter)*-1)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-3 overflow-x-auto px-[var(--gutter)] pb-1 [&>*]:w-[84%] [&>*]:shrink-0 [&>*]:snap-start"
       >
         {children}
       </ul>
+      </>
     );
   }
-  return <PinnedRow label={label}>{children}</PinnedRow>;
+  return (
+    <PinnedRow label={label} lead={lead}>
+      {children}
+    </PinnedRow>
+  );
 }
 
-function PinnedRow({ children, label }: { children: React.ReactNode; label: string }) {
+function PinnedRow({ children, label, lead }: { children: React.ReactNode; label: string; lead?: React.ReactNode }) {
   const outerRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
@@ -65,7 +74,7 @@ function PinnedRow({ children, label }: { children: React.ReactNode; label: stri
       setSize({
         distance: Math.max(0, list.scrollWidth - list.clientWidth),
         box: boxH,
-        // Centre the row in the space below the header, never tucked under it.
+        // Centre the pinned block in the space below the header, never tucked under it.
         top: Math.round(Math.max(header + 16, (window.innerHeight - boxH + header) / 2)),
       });
     };
@@ -89,6 +98,7 @@ function PinnedRow({ children, label }: { children: React.ReactNode; label: stri
   return (
     <div ref={outerRef} className="relative" style={{ height: size.box ? size.box + size.distance : undefined }}>
       <div ref={boxRef} className="sticky mx-[calc(var(--gutter)*-1)] overflow-x-clip" style={{ top: size.top }}>
+        {lead && <div className="mb-4 px-[var(--gutter)]">{lead}</div>}
         <m.ul ref={listRef} aria-label={label} style={{ x }} className="flex gap-3 px-[var(--gutter)] [&>*]:w-[84%] [&>*]:shrink-0">
           {children}
         </m.ul>

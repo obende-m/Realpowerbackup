@@ -26,7 +26,7 @@ export function WhatsAppFloat() {
       aria-label="Chat with Real Power on WhatsApp"
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
-      className={`group fixed bottom-5 right-5 z-30 flex items-center gap-2 rounded-full bg-[#1f9d55] p-3.5 text-white shadow-[0_14px_30px_-12px_rgba(6,51,31,0.55)] transition-all duration-500 hover:-translate-y-0.5 hover:bg-[#178a49] sm:bottom-7 sm:right-7 ${
+      className={`group fixed bottom-5 right-5 z-30 flex max-sm:hidden items-center gap-2 rounded-full bg-whatsapp p-3.5 text-white shadow-[0_14px_30px_-12px_rgba(6,51,31,0.55)] transition-all duration-500 hover:-translate-y-0.5 hover:bg-whatsapp-dark sm:bottom-7 sm:right-7 ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >

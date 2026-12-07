@@ -23,17 +23,21 @@ const slides = [
 export function ServicesIndex() {
   return (
     <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
-      <Reveal className="lg:col-span-5">
+      <Reveal className="max-sm:hidden lg:col-span-5">
         <Slideshow
           photos={slides}
           label="Photographs of our installations"
-          className="aspect-[4/3] sm:aspect-[16/11] lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:aspect-auto lg:h-[min(640px,calc(100svh-var(--header-h)-3rem))]"
+          className="aspect-[16/11] lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:aspect-auto lg:h-[min(640px,calc(100svh-var(--header-h)-3rem))]"
           sizes="(min-width: 1024px) 520px, 100vw"
         />
       </Reveal>
 
       <div className="min-w-0 lg:col-span-7">
-        <ScrollRail label="Our services" className="grid grid-cols-2 gap-4">
+        <ScrollRail
+          label="Our services"
+          className="grid grid-cols-2 gap-4"
+          lead={<Slideshow photos={slides} label="Photographs of our installations" className="aspect-[16/10]" sizes="100vw" />}
+        >
         {homeServices.map((s, i) => (
           <Reveal as="li" key={s.title} delay={(i % 2) * 0.06} className="flex">
             <Link

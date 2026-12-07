@@ -18,7 +18,9 @@
   --color-solar-500: #f2b705;
   --color-ink: #111a15;
   --color-slate: #4f5b55;
-  --color-mist: #8a948e;
+  --color-mist: #69736d;
+  --color-whatsapp: #15803d;
+  --color-whatsapp-dark: #116b33;
   --color-line: #e3e1d9;
   --color-paper: #f7f5ef;
   --color-sand: #efece3;
@@ -73,9 +75,9 @@ body {
 }
 
 :focus-visible {
-  outline: 2.5px solid var(--color-solar-500);
+  outline: 2.5px solid var(--color-forest-800);
   outline-offset: 3px;
-  border-radius: 4px;
+  box-shadow: 0 0 0 6px var(--color-solar-400);
 }
 
 /* ───────────────────────── Layout primitives ───────────────────────── */
@@ -97,6 +99,16 @@ body {
   h2,
   blockquote {
     font-family: var(--font-display);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
   }
 }
 
@@ -237,14 +249,6 @@ blockquote,
   }
 }
 
-/* Thin sun-ray tick used beside eyebrows */
-@utility tick {
-  display: inline-block;
-  width: 1.75rem;
-  height: 2px;
-  background: var(--color-solar-500);
-  border-radius: 2px;
-}
 
 /* Logo hover: the mark lifts slightly and a band of light sweeps across it. */
 @utility logo-anim {
@@ -258,8 +262,6 @@ blockquote,
     position: absolute;
     inset: 0;
     pointer-events: none;
-    -webkit-mask: var(--logo-mask) center / contain no-repeat;
-    mask: var(--logo-mask) center / contain no-repeat;
     background: linear-gradient(
         105deg,
         transparent 30%,
@@ -272,6 +274,10 @@ blockquote,
     background-size: 250% 100%;
     background-position: 130% 0;
     opacity: 0;
+    @media (hover: hover) {
+      -webkit-mask: var(--logo-mask) center / contain no-repeat;
+      mask: var(--logo-mask) center / contain no-repeat;
+    }
   }
   &:hover .logo-img,
   &:focus-visible .logo-img {
@@ -317,16 +323,6 @@ blockquote,
   .logo-sheen {
     display: none;
   }
-}
-
-
-/* Frosted chip that sits on a photograph */
-@utility glass {
-  background: rgba(255, 255, 255, 0.16);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  backdrop-filter: blur(14px) saturate(1.2);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
-  color: #fff;
 }
 
 /* Horizontal rails scroll by touch without a visible bar */

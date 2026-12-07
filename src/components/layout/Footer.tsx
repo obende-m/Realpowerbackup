@@ -35,7 +35,7 @@ export async function Footer() {
           </div>
 
           <nav aria-label="Footer" className="lg:col-span-2">
-            <h2 className="eyebrow text-mist">Company</h2>
+            <h2 className="eyebrow text-slate">Company</h2>
             <ul className="mt-5 space-y-1">
               {navigation.map((n) => (
                 <li key={n.href}>
@@ -48,7 +48,7 @@ export async function Footer() {
           </nav>
 
           <div className="lg:col-span-3">
-            <h2 className="eyebrow text-mist">Services</h2>
+            <h2 className="eyebrow text-slate">Services</h2>
             <ul className="mt-5 space-y-1">
               {serviceCategories.map((c) => (
                 <li key={c.id}>
@@ -61,7 +61,7 @@ export async function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="eyebrow text-mist">Contact</h2>
+            <h2 className="eyebrow text-slate">Contact</h2>
             <ul className="mt-5 space-y-4 text-[0.95rem]">
               <li className="flex gap-3">
                 <Phone className="mt-1 size-4 shrink-0 text-leaf-600" aria-hidden="true" />
@@ -71,6 +71,7 @@ export async function Footer() {
                       {p.display}
                     </a>
                   ))}
+                  <span className="text-[0.82rem] text-slate">Both numbers: calls &amp; WhatsApp</span>
                 </span>
               </li>
               <li className="flex gap-3">

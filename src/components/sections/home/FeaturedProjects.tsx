@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import { Reveal } from "@/components/motion/Reveal";
 import { Icon, type AnyIconName } from "@/components/ui/Icon";
-import { MapPin } from "@/components/ui/glyphs";
+import { Handshake, MapPin } from "@/components/ui/glyphs";
 import { projects, sectorLabel, type ProjectSector } from "@/content/projects";
 
 const sectorIcon: Record<ProjectSector, AnyIconName> = {
@@ -22,25 +22,17 @@ export function FeaturedProjects() {
   const featured = projects.filter((p) => p.featured);
   return (
     <section aria-labelledby="projects-title" className="section-y relative overflow-clip bg-forest-900 text-white">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 -top-40 size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(242,183,5,0.14)_0%,transparent_65%)]"
-      />
       <div className="wrap relative">
         <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="eyebrow flex items-center gap-3 text-solar-400">
-              <span className="tick" aria-hidden="true" />
-              Selected projects
-            </p>
-            <h2 id="projects-title" className="h-section mt-5 text-white">
-              Trusted by ministries, agencies and international organisations.
+            <h2 id="projects-title" className="h-section text-white">
+              From federal ministries to family homes.
             </h2>
           </div>
           <div className="lg:col-span-5">
             <p className="text-lg leading-relaxed text-white/75">
-              A selection from more than 100 systems delivered across Nigeria. Where we worked through another firm or
-              as a subcontractor, we say so.
+              A selection from our project record across Nigeria. Where we worked through another firm or as a
+              subcontractor, we say so.
             </p>
           </div>
         </Reveal>
@@ -57,7 +49,7 @@ export function FeaturedProjects() {
               <article className="group flex h-full flex-col rounded-[var(--radius-card)] bg-white/[0.05] p-6 ring-1 ring-white/10 max-sm:bg-forest-800 max-sm:shadow-[0_-20px_40px_-28px_rgba(0,0,0,0.75)] transition-[background-color,transform,box-shadow] duration-500 hover:-translate-y-1 hover:bg-white/[0.09] hover:ring-solar-500/40 sm:p-7">
                 <div className="flex items-center gap-2.5 text-white/60">
                   <Icon name={sectorIcon[p.sector]} className="size-5 text-solar-400" />
-                  <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em]">{sectorLabel[p.sector]}</span>
+                  <span className="font-mono text-[0.72rem] uppercase tracking-[0.14em]">{sectorLabel[p.sector]}</span>
                 </div>
                 {p.highlight && (
                   <p className="font-display mt-10 whitespace-nowrap text-[clamp(2.5rem,3.5vw,3.3rem)] font-bold leading-none text-solar-400">
@@ -74,7 +66,8 @@ export function FeaturedProjects() {
                     {p.location}
                   </p>
                   {p.role && (
-                    <p className="w-fit rounded-lg border border-solar-500/50 px-2.5 py-1 text-[0.76rem] font-semibold text-solar-400">
+                    <p className="flex items-start gap-1.5 text-[0.82rem] font-semibold leading-snug text-solar-400">
+                      <Handshake className="mt-px size-4 shrink-0" />
                       {p.role}
                     </p>
                   )}

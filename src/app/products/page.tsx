@@ -6,7 +6,7 @@ import { Phone } from "@/components/ui/glyphs";
 import { Reveal } from "@/components/motion/Reveal";
 import { PageHero } from "@/components/sections/PageHero";
 import { Icon } from "@/components/ui/Icon";
-import { Eyebrow, WhatsAppGlyph, WhatsAppLink } from "@/components/ui/primitives";
+import { WhatsAppGlyph, WhatsAppLink } from "@/components/ui/primitives";
 import { photos } from "@/content/gallery";
 import { productCategories } from "@/content/products";
 import { company } from "@/content/site";
@@ -30,7 +30,6 @@ export default function ProductsPage() {
     <>
       <PageHero
         crumb="Products & Solutions"
-        eyebrow="Products & solutions"
         title="The equipment behind"
         accent="dependable power."
         lede="We supply and install the components of complete solar and backup systems, chosen to suit each site and fitted by engineers who will maintain them."
@@ -43,8 +42,7 @@ export default function ProductsPage() {
         <div className="wrap">
           <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <Eyebrow>System components</Eyebrow>
-              <h2 id="equipment-title" className="h-section mt-5 text-forest-800">
+              <h2 id="equipment-title" className="h-section text-forest-800">
                 From the roof to the plant room.
               </h2>
             </div>
@@ -105,8 +103,7 @@ export default function ProductsPage() {
       <section aria-labelledby="more-title" className="section-y bg-paper">
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
-            <Eyebrow>Also supplied & installed</Eyebrow>
-            <h2 id="more-title" className="h-section mt-5 text-forest-800">
+            <h2 id="more-title" className="h-section text-forest-800">
               Protection, storage and lighting.
             </h2>
             <p className="lede mt-5">

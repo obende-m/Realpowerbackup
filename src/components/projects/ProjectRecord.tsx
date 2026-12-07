@@ -64,7 +64,7 @@ export function ProjectRecord() {
                   </span>
                 )}
               </div>
-              <p className="mt-6 font-mono text-[0.68rem] uppercase tracking-[0.15em] text-leaf-600">{sectorLabel[p.sector]}</p>
+              <p className="mt-6 font-mono text-[0.72rem] uppercase tracking-[0.15em] text-leaf-600">{sectorLabel[p.sector]}</p>
               <h3 className="mt-2 text-[1.22rem] font-bold leading-snug tracking-[-0.02em] text-forest-800">{p.client}</h3>
               {p.role && (
                 <p className="mt-3 w-fit rounded-full border border-solar-500/60 bg-solar-500/10 px-2.5 py-0.5 text-[0.78rem] font-semibold text-forest-900">

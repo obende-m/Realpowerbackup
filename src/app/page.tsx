@@ -9,7 +9,7 @@ import { ServicesIndex } from "@/components/sections/home/ServicesIndex";
 import { Stats } from "@/components/sections/home/Stats";
 import { WhyChoose } from "@/components/sections/home/WhyChoose";
 import { Reveal } from "@/components/motion/Reveal";
-import { ButtonLink, Eyebrow } from "@/components/ui/primitives";
+import { ButtonLink } from "@/components/ui/primitives";
 import { company } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -23,15 +23,14 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <FeaturedProjects />
       <Intro />
-      <Stats />
 
       <section aria-labelledby="services-title" className="section-y bg-paper">
         <div className="wrap">
           <Reveal className="mb-14 grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <Eyebrow>What we do</Eyebrow>
-              <h2 id="services-title" className="h-section mt-5 text-forest-800">
+              <h2 id="services-title" className="h-section text-forest-800">
                 Complete energy solutions. One experienced team.
               </h2>
             </div>
@@ -52,7 +51,7 @@ export default function HomePage() {
       </section>
 
       <WhyChoose />
-      <FeaturedProjects />
+      <Stats />
       <Sectors />
       <CtaBand />
     </>

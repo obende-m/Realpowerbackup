@@ -7,7 +7,8 @@ import { useScroll, useTransform } from "motion/react";
 import * as m from "motion/react-m";
 import { ArrowRight } from "lucide-react";
 
-import { Mail, MapPin, Phone } from "@/components/ui/glyphs";
+import { MapPin, Phone } from "@/components/ui/glyphs";
+import { WhatsAppGlyph, WhatsAppLink } from "@/components/ui/primitives";
 import { photos } from "@/content/gallery";
 import { company, mapLink } from "@/content/site";
 
@@ -66,8 +67,8 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.55, ease }}
           >
             <p className="max-w-[34rem] text-[clamp(1.08rem,1.4vw,1.3rem)] font-medium leading-relaxed text-white/90">
-              From residential rooftops to institutional power systems, we design, install and maintain solar and backup
-              power built for reliability.
+              From federal ministries and national agencies to family homes in Abuja, we design, install and maintain
+              solar and backup power built for reliability.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
               <Link href="/contact#quote" className="btn btn-solar">
@@ -100,32 +101,32 @@ export function Hero() {
               transition={{ duration: 0.9, delay: 0.88, ease }}
             >
               <Image src={photos.featureWall.src} alt={photos.featureWall.alt} fill sizes="256px" className="object-cover" />
-              <span className="glass absolute bottom-3 left-3 rounded-full px-3 py-1 text-xs font-semibold">Since 2007</span>
+              <span className="absolute bottom-3 left-3 rounded-full bg-forest-900 px-3 py-1 text-xs font-semibold text-white">Since 2007</span>
             </m.div>
           </div>
         </div>
 
         {/* Contact strip */}
         <m.ul
-          className="grid gap-3 border-t border-white/25 py-5 text-sm text-white/85 sm:grid-cols-3"
+          className="grid gap-x-3 border-t border-white/25 py-3 text-sm text-white/85 sm:grid-cols-3 sm:py-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 1 }}
         >
           <li>
-            <a href={`mailto:${company.email}`} className="link-draw inline-flex items-center gap-2 hover:text-white">
-              <Mail className="size-4 text-lime-400" />
-              {company.email}
-            </a>
+            <WhatsAppLink className="link-draw inline-flex min-h-11 items-center gap-2 hover:text-white">
+              <WhatsAppGlyph className="size-4 text-lime-400" />
+              Chat on WhatsApp
+            </WhatsAppLink>
           </li>
           <li className="sm:text-center">
-            <a href={mapLink} target="_blank" rel="noopener noreferrer" className="link-draw inline-flex items-center gap-2 hover:text-white">
+            <a href={mapLink} target="_blank" rel="noopener noreferrer" className="link-draw inline-flex min-h-11 items-center gap-2 hover:text-white">
               <MapPin className="size-4 text-lime-400" />
               Wuye Ultra Modern Market, Abuja
             </a>
           </li>
           <li className="sm:text-right">
-            <a href={`tel:${company.phones[0].tel}`} className="link-draw inline-flex items-center gap-2 hover:text-white">
+            <a href={`tel:${company.phones[0].tel}`} className="link-draw inline-flex min-h-11 items-center gap-2 hover:text-white">
               <Phone className="size-4 text-lime-400" />
               {company.phones[0].display}
             </a>

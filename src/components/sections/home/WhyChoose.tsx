@@ -2,14 +2,13 @@ import Image from "next/image";
 
 import { MaskReveal, Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Icon, type AnyIconName } from "@/components/ui/Icon";
-import { Eyebrow } from "@/components/ui/primitives";
 import { photos } from "@/content/gallery";
 
 const reasons: { icon: AnyIconName; title: string; body: string }[] = [
   {
-    icon: "history",
-    title: "In the field since 2007",
-    body: "Over 18 years of solar engineering, from our beginnings as Solar Energy Integrated to more than 100 systems delivered.",
+    icon: "wrench",
+    title: "We stay after switch-on",
+    body: "We maintain and repair the systems we install, so the power you paid for keeps running year after year.",
   },
   {
     icon: "landmark",
@@ -39,8 +38,7 @@ export function WhyChoose() {
       <div className="wrap">
         <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <Eyebrow>Why Real Power</Eyebrow>
-            <h2 id="why-title" className="h-section mt-5 text-forest-800">
+            <h2 id="why-title" className="h-section text-forest-800">
               The experience to get it right the first time.
             </h2>
           </div>

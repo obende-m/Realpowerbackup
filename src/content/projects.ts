@@ -64,7 +64,6 @@ export const projects: Project[] = [
     systems: ["Solar mini-grids", "10kW", "Street lighting"],
     role: "Subcontractor",
     highlight: "20 mini-grids",
-    featured: true,
   },
   {
     id: "unocha",
@@ -111,6 +110,7 @@ export const projects: Project[] = [
     sector: "private",
     systems: ["Inverter backup", "70kVA", "40kVA"],
     highlight: "70kVA",
+    featured: true,
   },
   {
     id: "enugu-streetlights",

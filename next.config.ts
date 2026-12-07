@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // Dev only: lets a phone on the same Wi-Fi load the dev server's scripts for previews.
+  allowedDevOrigins: ["192.168.0.100"],
   partialPrefetching: true,
   images: {
     formats: ["image/avif", "image/webp"],

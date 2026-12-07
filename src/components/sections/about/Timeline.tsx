@@ -4,7 +4,6 @@ import { useRef, useSyncExternalStore } from "react";
 import { useScroll } from "motion/react";
 import * as m from "motion/react-m";
 
-import { Eyebrow } from "@/components/ui/primitives";
 import { company } from "@/content/site";
 
 /** Company history. Only the founding year is dated: no other dates are on record. */
@@ -50,8 +49,7 @@ export function Timeline() {
     <section aria-labelledby="story-title" className="section-y bg-paper">
       <div className="wrap">
         <div className="max-w-2xl">
-          <Eyebrow>Our story</Eyebrow>
-          <h2 id="story-title" className="h-section mt-5 text-forest-800">
+          <h2 id="story-title" className="h-section text-forest-800">
             From Solar Energy Integrated to Real Power.
           </h2>
         </div>

@@ -5,6 +5,7 @@ import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { company, siteUrl } from "@/content/site";
 import { localBusinessJsonLd } from "@/lib/seo";
@@ -67,6 +68,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-NG" className={`${dmSans.variable} ${barlowCondensed.variable} ${plexMono.variable}`}>
       <body className="min-h-dvh">
+        <noscript>
+          <style>{`[style*="opacity:0"],[style*="translateY"],[style*="clip-path"]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd()).replace(/</g, "\\u003c") }}
@@ -78,6 +82,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer />
           <WhatsAppFloat />
+          <MobileActionBar />
         </MotionProvider>
       </body>
     </html>

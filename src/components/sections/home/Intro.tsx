@@ -2,13 +2,13 @@ import Image from "next/image";
 import { Check } from "@/components/ui/glyphs";
 
 import { MaskReveal, Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
-import { ButtonLink, Eyebrow } from "@/components/ui/primitives";
+import { ButtonLink } from "@/components/ui/primitives";
 import { photos } from "@/content/gallery";
 
 const points = [
-  "Over 18 years of solar engineering and electrical installation",
-  "More than 100 systems designed, installed and maintained",
   "Systems sized properly for the load they carry, not guessed",
+  "One team from design and supply to maintenance and repair",
+  "Designs led by a COREN-certified engineer",
   "Clean, reliable power for homes, businesses and institutions",
 ];
 
@@ -16,7 +16,7 @@ export function Intro() {
   return (
     <section aria-labelledby="intro-title" className="section-y bg-white">
       <div className="wrap grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
-        <div className="relative lg:col-span-6">
+        <div className="relative max-lg:order-last lg:col-span-6">
           <div className="grid grid-cols-5 gap-4">
             <MaskReveal className="relative col-span-3 aspect-[3/4] overflow-hidden rounded-[var(--radius-card)]">
               <Image
@@ -37,19 +37,24 @@ export function Intro() {
                   className="object-cover"
                 />
               </MaskReveal>
-              <Reveal delay={0.2} className="rounded-[var(--radius-card)] bg-forest-800 p-5 text-white">
-                <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-leaf-300">Our belief</p>
+              <Reveal delay={0.2} className="hidden rounded-[var(--radius-card)] bg-forest-800 p-5 text-white sm:block">
+                <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-leaf-300">Our belief</p>
                 <p className="mt-2 text-[1.02rem] font-semibold leading-snug">
                   “Energy is everything, and everything is energy.”
                 </p>
               </Reveal>
             </div>
           </div>
+          <Reveal className="mt-4 rounded-[var(--radius-card)] bg-forest-800 p-5 text-white sm:hidden">
+            <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-leaf-300">Our belief</p>
+                <p className="mt-2 text-[1.02rem] font-semibold leading-snug">
+                  “Energy is everything, and everything is energy.”
+                </p>
+          </Reveal>
         </div>
 
         <Reveal className="lg:col-span-6 lg:pl-8">
-          <Eyebrow>Who we are</Eyebrow>
-          <h2 id="intro-title" className="h-section mt-5 text-forest-800">
+          <h2 id="intro-title" className="h-section text-forest-800">
             Engineering reliable power for a changing world.
           </h2>
           <p className="lede mt-6">

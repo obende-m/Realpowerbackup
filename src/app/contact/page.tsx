@@ -21,7 +21,6 @@ export default function ContactPage() {
     <>
       <PageHero
         crumb="Contact"
-        eyebrow="Contact & quotations"
         title="Tell us what you"
         accent="need to power."
         lede="Request a quotation or a consultation, or speak to our team directly. We work with homeowners, businesses, institutions and fellow solar companies."
@@ -52,7 +51,7 @@ export default function ContactPage() {
                     <Phone className="size-7 text-solar-400" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-white/60">Phone</p>
+                    <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-white/60">Calls &amp; WhatsApp</p>
                     {company.phones.map((p) => (
                       <a key={p.tel} href={`tel:${p.tel}`} className="link-draw mt-0.5 block w-fit text-lg font-semibold">
                         {p.display}
@@ -65,9 +64,10 @@ export default function ContactPage() {
                     <Mail className="size-7 text-solar-400" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-white/60">Email</p>
-                    <a href={`mailto:${company.email}`} className="link-draw mt-0.5 block w-fit break-all text-lg font-semibold">
-                      {company.email}
+                    <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-white/60">Email</p>
+                    <a href={`mailto:${company.email}`} className="link-draw mt-0.5 block w-fit text-lg font-semibold [overflow-wrap:anywhere]">
+                      {company.email.split("@")[0]}
+                      <wbr />@{company.email.split("@")[1]}
                     </a>
                   </div>
                 </li>
@@ -76,7 +76,7 @@ export default function ContactPage() {
                     <MapPin className="size-7 text-solar-400" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-white/60">Office</p>
+                    <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-white/60">Office</p>
                     <address className="mt-0.5 not-italic leading-relaxed text-white/90">
                       {company.address.lines.map((l) => (
                         <span key={l} className="block">
@@ -87,7 +87,7 @@ export default function ContactPage() {
                   </div>
                 </li>
               </ul>
-              <WhatsAppLink className="btn mt-8 w-full bg-[#1f9d55] text-white hover:bg-[#178a49]">
+              <WhatsAppLink className="btn mt-8 w-full bg-whatsapp text-white hover:bg-whatsapp-dark">
                 <WhatsAppGlyph className="size-5" />
                 Chat with us on WhatsApp
               </WhatsAppLink>
