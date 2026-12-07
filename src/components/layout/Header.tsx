@@ -1,0 +1,209 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
+import { ArrowRight, Mail, Phone } from "lucide-react";
+
+import { company, navigation } from "@/content/site";
+import { WhatsAppGlyph, WhatsAppLink } from "@/components/ui/primitives";
+import { Logo } from "./Logo";
+
+const isActive = (pathname: string, href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
+export function Header() {
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Close the menu on navigation.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const solid = scrolled || open;
+
+  return (
+    <>
+      <a
+        href="#main"
+        className="btn btn-primary fixed left-4 top-3 z-[70] -translate-y-24 focus-visible:translate-y-0"
+      >
+        Skip to content
+      </a>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-500 ${
+          solid
+            ? "border-b border-line/80 bg-white/92 shadow-[0_10px_30px_-24px_rgba(6,51,31,0.45)] backdrop-blur-md"
+            : "border-b border-transparent bg-transparent"
+        }`}
+      >
+        <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
+          <Logo className="h-11 w-auto sm:h-[3.25rem]" priority />
+
+          <nav aria-label="Main" className="hidden lg:block">
+            <ul className="flex items-center gap-1 xl:gap-2">
+              {navigation.map((item) => {
+                const active = isActive(pathname, item.href);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={`group relative inline-flex min-h-11 items-center px-3 text-[0.95rem] font-semibold transition-colors ${
+                        active ? "text-forest-800" : "text-ink/75 hover:text-forest-800"
+                      }`}
+                    >
+                      {item.label}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute inset-x-3 bottom-1.5 h-[2px] origin-left rounded-full bg-solar-500 transition-transform duration-300 ${
+                          active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                        }`}
+                      />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <Link href="/contact#quote" className="btn btn-solar hidden !min-h-11 !px-5 text-[0.92rem] sm:inline-flex">
+              Request a Quote
+              <ArrowRight className="arrow size-4" aria-hidden="true" />
+            </Link>
+            <button
+              ref={toggleRef}
+              type="button"
+              className="relative inline-flex size-11 items-center justify-center rounded-full border border-forest-800/20 text-forest-800 transition-colors hover:bg-forest-800 hover:text-white lg:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={() => setOpen((v) => !v)}
+            >
+              <span aria-hidden="true" className="relative block h-3 w-5">
+                <span
+                  className={`absolute left-0 h-[2px] w-5 rounded bg-current transition-all duration-300 ${open ? "top-[5px] rotate-45" : "top-0"}`}
+                />
+                <span
+                  className={`absolute left-0 top-[5px] h-[2px] w-5 rounded bg-current transition-opacity duration-200 ${open ? "opacity-0" : ""}`}
+                />
+                <span
+                  className={`absolute left-0 h-[2px] w-5 rounded bg-current transition-all duration-300 ${open ? "top-[5px] -rotate-45" : "top-[10px]"}`}
+                />
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {open && (
+          <m.div
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-white pt-[var(--header-h)] lg:hidden"
+            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            animate={{ clipPath: "inset(0 0 0% 0)" }}
+            exit={{ clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
+          >
+            <nav aria-label="Mobile" className="wrap flex-1 pt-6">
+              <ul className="border-t border-line">
+                {navigation.map((item, i) => {
+                  const active = isActive(pathname, item.href);
+                  return (
+                    <m.li
+                      key={item.href}
+                      className="border-b border-line"
+                      initial={{ opacity: 0, y: 18 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.15 + i * 0.05, duration: 0.5 }}
+                    >
+                      <Link
+                        href={item.href}
+                        aria-current={active ? "page" : undefined}
+                        className="group flex items-center justify-between py-4 text-[1.65rem] font-bold tracking-tight text-ink"
+                      >
+                        <span className={`flex items-center gap-3 ${active ? "text-forest-800" : ""}`}>
+                          {active && <span aria-hidden="true" className="size-2 rounded-full bg-solar-500" />}
+                          {item.label}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className={`inline-flex size-10 items-center justify-center rounded-full transition-colors duration-300 ${
+                            active ? "bg-forest-800 text-white" : "bg-paper text-forest-800 group-hover:bg-forest-800 group-hover:text-white"
+                          }`}
+                        >
+                          <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                        </span>
+                      </Link>
+                    </m.li>
+                  );
+                })}
+              </ul>
+            </nav>
+            <m.div
+              className="wrap grid gap-3 pb-8 pt-8"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.45, duration: 0.4 }}
+            >
+              <Link href="/contact#quote" className="btn btn-solar w-full">
+                Request a Quote
+                <ArrowRight className="arrow size-4" aria-hidden="true" />
+              </Link>
+              <div className="grid grid-cols-2 gap-3">
+                <a href={`tel:${company.phones[0].tel}`} className="btn btn-outline w-full">
+                  <Phone className="size-4" aria-hidden="true" />
+                  Call us
+                </a>
+                <WhatsAppLink className="btn btn-outline w-full">
+                  <WhatsAppGlyph className="size-4" />
+                  WhatsApp
+                </WhatsAppLink>
+              </div>
+              <a href={`mailto:${company.email}`} className="mt-2 inline-flex items-center gap-2 text-sm text-slate">
+                <Mail className="size-4" aria-hidden="true" />
+                {company.email}
+              </a>
+            </m.div>
+          </m.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
+
