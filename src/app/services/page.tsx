@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Check } from "@/components/ui/glyphs";
 
-import { MaskReveal, Reveal } from "@/components/motion/Reveal";
+import { MaskReveal, Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { ScrollRail } from "@/components/motion/ScrollRail";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { Icon } from "@/components/ui/Icon";
@@ -72,16 +73,16 @@ export default function ServicesPage() {
                     {cat.title}
                   </h2>
                   <p className="lede mt-5">{cat.intro}</p>
-                  <ul className="mt-7 space-y-3">
+                  <Stagger as="ul" gap={0.09} delay={0.2} className="mt-7 space-y-3">
                     {cat.benefits.map((b) => (
-                      <li key={b} className="flex gap-3 text-ink/85">
+                      <StaggerItem as="li" from="left" key={b} className="flex gap-3 text-ink/85">
                         <span className="mt-1 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-leaf-100">
                           <Check className="size-3 text-forest-800" aria-hidden="true" />
                         </span>
                         {b}
-                      </li>
+                      </StaggerItem>
                     ))}
-                  </ul>
+                  </Stagger>
                   <Link href={enquiryHref(cat.enquiry)} className="btn btn-primary mt-9">
                     {ctaLabel[cat.id]}
                     <ArrowRight className="arrow size-[1.05rem]" aria-hidden="true" />
@@ -105,7 +106,8 @@ export default function ServicesPage() {
                 )}
               </div>
 
-              <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-14">
+                <ScrollRail label={`${cat.title}: what is included`} className="grid grid-cols-2 gap-4 lg:grid-cols-3">
                 {cat.items.map((item, i) => (
                   <Reveal
                     as="li"
@@ -120,7 +122,8 @@ export default function ServicesPage() {
                     <p className="mt-1.5 text-[0.96rem] text-slate">{item.description}</p>
                   </Reveal>
                 ))}
-              </ul>
+                </ScrollRail>
+              </div>
             </div>
           </section>
         );

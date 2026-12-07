@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { MaskReveal, Reveal } from "@/components/motion/Reveal";
+import { MaskReveal, Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Icon, type AnyIconName } from "@/components/ui/Icon";
 import { Eyebrow } from "@/components/ui/primitives";
 import { photos } from "@/content/gallery";
@@ -77,9 +77,9 @@ export function WhyChoose() {
             </Reveal>
           </div>
 
-          <ul className="flex flex-col justify-between border-t border-line lg:col-span-6">
-            {reasons.map((r, i) => (
-              <Reveal as="li" key={r.title} delay={i * 0.05} className="group flex gap-5 border-b border-line py-6">
+          <Stagger as="ul" gap={0.09} className="flex flex-col justify-between border-t border-line lg:col-span-6">
+            {reasons.map((r) => (
+              <StaggerItem as="li" from="right" key={r.title} className="group flex gap-5 border-b border-line py-6">
                 <span className="icon-tile">
                   <Icon name={r.icon} className="size-6" />
                 </span>
@@ -87,9 +87,9 @@ export function WhyChoose() {
                   <h3 className="text-[1.15rem] font-bold leading-snug tracking-[-0.015em] text-forest-800">{r.title}</h3>
                   <p className="mt-1.5 text-[0.96rem] leading-relaxed text-slate">{r.body}</p>
                 </div>
-              </Reveal>
+              </StaggerItem>
             ))}
-          </ul>
+          </Stagger>
         </div>
       </div>
     </section>

@@ -52,6 +52,8 @@ export function Header() {
   }, [open]);
 
   const solid = scrolled || open;
+  // The homepage opens on a full-screen photograph: the bar is see-through with white text until scrolled.
+  const overPhoto = pathname === "/" && !solid;
 
   return (
     <>
@@ -69,7 +71,7 @@ export function Header() {
         }`}
       >
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
-          <Logo className="h-11 w-auto sm:h-[3.25rem]" priority />
+          <Logo className="h-11 w-auto sm:h-[3.25rem]" priority light={overPhoto} />
 
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-1 xl:gap-2">
@@ -80,8 +82,14 @@ export function Header() {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`group relative inline-flex min-h-11 items-center px-3 text-[0.95rem] font-semibold transition-colors ${
-                        active ? "text-forest-800" : "text-ink/75 hover:text-forest-800"
+                      className={`group relative inline-flex min-h-11 items-center whitespace-nowrap px-2.5 text-[0.92rem] xl:px-3 xl:text-[0.95rem] font-semibold transition-colors ${
+                        overPhoto
+                          ? active
+                            ? "text-white"
+                            : "text-white/80 hover:text-white"
+                          : active
+                            ? "text-forest-800"
+                            : "text-ink/75 hover:text-forest-800"
                       }`}
                     >
                       {item.label}
@@ -106,7 +114,11 @@ export function Header() {
             <button
               ref={toggleRef}
               type="button"
-              className="relative inline-flex size-11 items-center justify-center rounded-full border border-forest-800/20 text-forest-800 transition-colors hover:bg-forest-800 hover:text-white lg:hidden"
+              className={`relative inline-flex size-11 items-center justify-center rounded-full border transition-colors lg:hidden ${
+                overPhoto
+                  ? "border-white/40 text-white hover:bg-white hover:text-forest-900"
+                  : "border-forest-800/20 text-forest-800 hover:bg-forest-800 hover:text-white"
+              }`}
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}

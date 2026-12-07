@@ -41,7 +41,6 @@ export const projects: Project[] = [
     sector: "government",
     systems: ["Solar power", "5kVA"],
     highlight: "6 zones",
-    featured: true,
   },
   {
     id: "tcn",
@@ -75,7 +74,6 @@ export const projects: Project[] = [
     location: "Mississippi Street, Maitama, Abuja",
     sector: "international",
     systems: ["Inverter systems", "Batteries", "Maintenance"],
-    featured: true,
   },
   {
     id: "nurhi",

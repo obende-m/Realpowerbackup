@@ -1,0 +1,101 @@
+"use client";
+
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useReducedMotion, useScroll, useTransform } from "motion/react";
+import * as m from "motion/react-m";
+
+type ScrollRailProps = {
+  children: React.ReactNode;
+  /** Layout classes for tablet and desktop, where the rail is an ordinary grid. */
+  className?: string;
+  label: string;
+};
+
+const phone = "(max-width: 639.98px)";
+function subscribe(cb: () => void) {
+  const mq = window.matchMedia(phone);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+
+/**
+ * On phones, the cards sit in one row that pins on screen and slides sideways
+ * as the visitor scrolls down; once the last card is in view the page carries on.
+ * From the sm breakpoint up, and under reduced motion, it is a plain list
+ * (reduced motion keeps a native swipe row on phones).
+ */
+export function ScrollRail({ children, className = "", label }: ScrollRailProps) {
+  const isPhone = useSyncExternalStore(subscribe, () => window.matchMedia(phone).matches, () => false);
+  const reduce = useReducedMotion();
+
+  if (!isPhone) {
+    return (
+      <ul aria-label={label} className={className}>
+        {children}
+      </ul>
+    );
+  }
+  if (reduce) {
+    return (
+      <ul
+        aria-label={label}
+        className="no-scrollbar mx-[calc(var(--gutter)*-1)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-3 overflow-x-auto px-[var(--gutter)] pb-1 [&>*]:w-[84%] [&>*]:shrink-0 [&>*]:snap-start"
+      >
+        {children}
+      </ul>
+    );
+  }
+  return <PinnedRow label={label}>{children}</PinnedRow>;
+}
+
+function PinnedRow({ children, label }: { children: React.ReactNode; label: string }) {
+  const outerRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  // distance: how far the row travels sideways; box: pinned block height; top: where it pins.
+  const [size, setSize] = useState({ distance: 0, box: 0, top: 92 });
+
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    const box = boxRef.current;
+    if (!list || !box) return;
+    const measure = () => {
+      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 76;
+      const boxH = box.offsetHeight;
+      setSize({
+        distance: Math.max(0, list.scrollWidth - list.clientWidth),
+        box: boxH,
+        // Centre the row in the space below the header, never tucked under it.
+        top: Math.round(Math.max(header + 16, (window.innerHeight - boxH + header) / 2)),
+      });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(list);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  // 0 when the row pins, 1 when the last card has slid in: one pixel down moves the row one pixel across.
+  const { scrollYProgress } = useScroll({
+    target: outerRef,
+    offset: [`start ${size.top}px`, `end ${size.top + size.box}px`],
+  });
+  const x = useTransform(scrollYProgress, (p) => -p * size.distance);
+
+  return (
+    <div ref={outerRef} className="relative" style={{ height: size.box ? size.box + size.distance : undefined }}>
+      <div ref={boxRef} className="sticky mx-[calc(var(--gutter)*-1)] overflow-x-clip" style={{ top: size.top }}>
+        <m.ul ref={listRef} aria-label={label} style={{ x }} className="flex gap-3 px-[var(--gutter)] [&>*]:w-[84%] [&>*]:shrink-0">
+          {children}
+        </m.ul>
+        <div aria-hidden="true" className="mx-[var(--gutter)] mt-5 h-[3px] overflow-hidden rounded-full bg-line">
+          <m.span className="block h-full origin-left rounded-full bg-forest-800" style={{ scaleX: scrollYProgress }} />
+        </div>
+      </div>
+    </div>
+  );
+}

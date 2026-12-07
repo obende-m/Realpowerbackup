@@ -158,7 +158,8 @@ export default function AboutPage() {
                 as="li"
                 key={v.title}
                 delay={(i % 4) * 0.06}
-                className="group rounded-[var(--radius-card)] border border-line bg-white p-6 sm:p-7"
+                style={{ "--i": i } as React.CSSProperties}
+                className="stack-card group rounded-[var(--radius-card)] border border-line bg-white p-6 shadow-[0_-18px_36px_-30px_rgba(6,51,31,0.45)] sm:p-7 sm:shadow-none"
               >
                 <span className="icon-tile">
                   <Icon name={v.icon} className="size-6" />
@@ -167,12 +168,17 @@ export default function AboutPage() {
                 <p className="mt-2 text-[0.97rem] text-slate">{v.body}</p>
               </Reveal>
             ))}
-            <li className="flex flex-col justify-end rounded-[var(--radius-card)] bg-forest-800 p-6 text-white sm:p-7">
+            <Reveal
+              as="li"
+              delay={0.24}
+              style={{ "--i": values.length } as React.CSSProperties}
+              className="stack-card flex flex-col justify-end rounded-[var(--radius-card)] bg-forest-800 p-6 text-white sm:p-7"
+            >
               <p className="eyebrow text-solar-400">Our principles</p>
               <p className="mt-3 text-[1.15rem] font-semibold leading-snug">
                 Transparency, accountability, integrity and respect.
               </p>
-            </li>
+            </Reveal>
           </ul>
         </div>
       </section>

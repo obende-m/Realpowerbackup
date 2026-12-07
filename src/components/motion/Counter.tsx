@@ -11,28 +11,28 @@ type CounterProps = {
 };
 
 /**
- * Counts up once when it enters the viewport. The server HTML carries the
+ * Counts up every time it scrolls into view, and resets when it leaves, so a
+ * visitor scrolling back sees the count again. The server HTML carries the
  * final value, so the figure is correct without JavaScript or with reduced motion.
  */
 export function Counter({ to, from = 0, suffix = "", duration = 1.8 }: CounterProps) {
   const wrapRef = useRef<HTMLSpanElement>(null);
   const numRef = useRef<HTMLSpanElement>(null);
-  const inView = useInView(wrapRef, { once: true, margin: "0px 0px -15% 0px" });
+  const inView = useInView(wrapRef, { margin: "0px 0px -15% 0px" });
   const reduce = useReducedMotion();
-  const done = useRef(false);
-
-  // Before the figure scrolls into view, park it at the start value.
-  useEffect(() => {
-    if (reduce || done.current || !numRef.current) return;
-    const rect = wrapRef.current?.getBoundingClientRect();
-    if (rect && rect.top < window.innerHeight) return; // already visible: leave final value until animated
-    numRef.current.textContent = String(from);
-  }, [reduce, from]);
 
   useEffect(() => {
-    if (!inView || reduce || done.current || !numRef.current) return;
-    done.current = true;
     const node = numRef.current;
+    if (!node) return;
+    if (reduce) {
+      node.textContent = String(to);
+      return;
+    }
+    if (!inView) {
+      // Off screen: park at the start value, ready for the next entry.
+      node.textContent = String(from);
+      return;
+    }
     const controls = animate(from, to, {
       duration,
       ease: [0.16, 1, 0.3, 1],

@@ -1,62 +1,95 @@
-
-import { MapPin } from "@/components/ui/glyphs";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 import { Reveal } from "@/components/motion/Reveal";
-import { ButtonLink, Eyebrow } from "@/components/ui/primitives";
-import { projects, sectorLabel } from "@/content/projects";
+import { Icon, type AnyIconName } from "@/components/ui/Icon";
+import { MapPin } from "@/components/ui/glyphs";
+import { projects, sectorLabel, type ProjectSector } from "@/content/projects";
 
+const sectorIcon: Record<ProjectSector, AnyIconName> = {
+  government: "landmark",
+  international: "globe",
+  education: "graduation-cap",
+  private: "house",
+  community: "lamp",
+};
+
+/**
+ * Homepage project highlights: four record entries led by their headline figure.
+ * On phones the cards pin under the header and stack over one another.
+ */
 export function FeaturedProjects() {
   const featured = projects.filter((p) => p.featured);
   return (
-    <section aria-labelledby="projects-title" className="section-y bg-paper">
-      <div className="wrap">
-        <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <Eyebrow>Selected projects</Eyebrow>
-            <h2 id="projects-title" className="h-section mt-5 text-forest-800">
-              Experience that powers real results.
+    <section aria-labelledby="projects-title" className="section-y relative overflow-clip bg-forest-900 text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 -top-40 size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(242,183,5,0.14)_0%,transparent_65%)]"
+      />
+      <div className="wrap relative">
+        <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="eyebrow flex items-center gap-3 text-solar-400">
+              <span className="tick" aria-hidden="true" />
+              Selected projects
+            </p>
+            <h2 id="projects-title" className="h-section mt-5 text-white">
+              Trusted by ministries, agencies and international organisations.
             </h2>
-            <p className="lede mt-5">
-              Federal ministries, national agencies, rural communities and international organisations: a selection of
-              the assignments we have delivered across Nigeria.
+          </div>
+          <div className="lg:col-span-5">
+            <p className="text-lg leading-relaxed text-white/75">
+              A selection from more than 100 systems delivered across Nigeria. Where we worked through another firm or
+              as a subcontractor, we say so.
             </p>
           </div>
-          <ButtonLink href="/projects" variant="primary" arrow className="self-start lg:self-auto">
-            View All Projects
-          </ButtonLink>
         </Reveal>
 
-        <ol className="mt-14 grid gap-x-12 md:grid-cols-2">
+        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:gap-5 xl:grid-cols-4">
           {featured.map((p, i) => (
-            <Reveal as="li" key={p.id} delay={(i % 2) * 0.08} className="group border-t border-forest-800/15 py-8">
-              <div className="flex items-start justify-between gap-6">
-                <div>
-                  <p className="font-mono text-[0.7rem] uppercase tracking-[0.15em] text-leaf-600">{sectorLabel[p.sector]}</p>
-                  <h3 className="mt-3 text-[clamp(1.3rem,2.1vw,1.7rem)] font-bold leading-tight tracking-[-0.025em] text-ink transition-colors group-hover:text-forest-800">
-                    {p.client}
-                  </h3>
+            <Reveal
+              as="li"
+              key={p.id}
+              delay={(i % 4) * 0.08}
+              className="stack-card"
+              style={{ "--i": i } as React.CSSProperties}
+            >
+              <article className="group flex h-full flex-col rounded-[var(--radius-card)] bg-white/[0.05] p-6 ring-1 ring-white/10 max-sm:bg-forest-800 max-sm:shadow-[0_-20px_40px_-28px_rgba(0,0,0,0.75)] transition-[background-color,transform,box-shadow] duration-500 hover:-translate-y-1 hover:bg-white/[0.09] hover:ring-solar-500/40 sm:p-7">
+                <div className="flex items-center gap-2.5 text-white/60">
+                  <Icon name={sectorIcon[p.sector]} className="size-5 text-solar-400" />
+                  <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em]">{sectorLabel[p.sector]}</span>
                 </div>
                 {p.highlight && (
-                  <p className="shrink-0 rounded-full bg-white px-3.5 py-1.5 text-sm font-bold text-forest-800 shadow-[inset_0_0_0_1px_rgba(10,69,39,0.12)]">
+                  <p className="font-display mt-10 whitespace-nowrap text-[clamp(2.5rem,3.5vw,3.3rem)] font-bold leading-none text-solar-400">
                     {p.highlight}
                   </p>
                 )}
-              </div>
-              <p className="mt-3 max-w-lg text-[0.98rem] text-slate">{p.scope}</p>
-              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-                <span className="inline-flex items-center gap-1.5 text-ink/75">
-                  <MapPin className="size-3.5 text-leaf-500" aria-hidden="true" />
-                  {p.location}
-                </span>
-                {p.role && (
-                  <span className="inline-flex items-center rounded-full border border-solar-500/60 bg-solar-500/10 px-2.5 py-0.5 text-[0.8rem] font-semibold text-forest-900">
-                    {p.role}
-                  </span>
-                )}
-              </div>
+                <h3 className="mt-5 text-[1.15rem] font-bold leading-snug tracking-[-0.015em] text-white">
+                  {p.client}
+                </h3>
+                <p className="mt-2 flex-1 text-[0.94rem] leading-relaxed text-white/70">{p.scope}</p>
+                <div className="mt-6 space-y-3 border-t border-white/10 pt-4">
+                  <p className="flex items-center gap-1.5 text-sm text-white/80">
+                    <MapPin className="size-4 shrink-0 text-solar-400" />
+                    {p.location}
+                  </p>
+                  {p.role && (
+                    <p className="w-fit rounded-lg border border-solar-500/50 px-2.5 py-1 text-[0.76rem] font-semibold text-solar-400">
+                      {p.role}
+                    </p>
+                  )}
+                </div>
+              </article>
             </Reveal>
           ))}
-        </ol>
+        </ul>
+
+        <Reveal className="mt-12 flex justify-center">
+          <Link href="/projects" className="btn btn-solar">
+            View All Projects
+            <ArrowRight className="arrow size-[1.05rem]" aria-hidden="true" />
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

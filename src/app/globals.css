@@ -12,6 +12,8 @@
   --color-leaf-500: #4c8f36;
   --color-leaf-300: #a9cf8e;
   --color-leaf-100: #e6f0dc;
+  /* Bright green from the logo's sun rays, used on the homepage hero */
+  --color-lime-400: #b6e36b;
   --color-solar-400: #f6c233;
   --color-solar-500: #f2b705;
   --color-ink: #111a15;
@@ -317,3 +319,29 @@ blockquote,
   }
 }
 
+
+/* Frosted chip that sits on a photograph */
+@utility glass {
+  background: rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+/* Horizontal rails scroll by touch without a visible bar */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Phones: cards pin under the header and stack over one another as the page scrolls.
+   Set --i on each card (0, 1, 2…) so every card stops a little lower than the one before. */
+@utility stack-card {
+  @media (width < 40rem) {
+    position: sticky;
+    top: calc(var(--header-h) + 1rem + var(--i, 0) * 0.85rem);
+  }
+}

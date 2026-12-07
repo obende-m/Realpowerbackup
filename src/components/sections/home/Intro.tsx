@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Check } from "@/components/ui/glyphs";
 
-import { MaskReveal, Reveal } from "@/components/motion/Reveal";
+import { MaskReveal, Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { ButtonLink, Eyebrow } from "@/components/ui/primitives";
 import { photos } from "@/content/gallery";
 
@@ -61,14 +61,19 @@ export function Intro() {
             We design, supply, install, maintain and repair solar power systems, inverters, UPS systems and batteries,
             then stay with each system long after it is switched on.
           </p>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+          <Stagger as="ul" gap={0.1} delay={0.25} className="mt-8 grid gap-3 sm:grid-cols-2">
             {points.map((point) => (
-              <li key={point} className="flex gap-3 border-t border-line pt-3 text-[0.95rem] leading-snug text-ink/85">
+              <StaggerItem
+                as="li"
+                from="left"
+                key={point}
+                className="flex gap-3 border-t border-line pt-3 text-[0.95rem] leading-snug text-ink/85"
+              >
                 <Check className="mt-0.5 size-4 shrink-0 text-leaf-500" aria-hidden="true" />
                 {point}
-              </li>
+              </StaggerItem>
             ))}
-          </ul>
+          </Stagger>
           <div className="mt-9">
             <ButtonLink href="/about" variant="outline" arrow>
               About the company

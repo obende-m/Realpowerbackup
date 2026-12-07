@@ -42,15 +42,16 @@ export function ProjectRecord() {
       </p>
 
       <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-        <AnimatePresence initial={false} mode="popLayout">
+        <AnimatePresence mode="popLayout">
           {shown.map((p) => (
             <m.li
               layout
               key={p.id}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "0px 0px -8% 0px" }}
               exit={{ opacity: 0, transition: { duration: 0.15 } }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="group flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 transition-[border-color,box-shadow] duration-500 hover:border-forest-800/25 hover:shadow-[0_24px_48px_-36px_rgba(6,51,31,0.6)] sm:p-7"
             >
               <div className="flex items-start justify-between gap-4">

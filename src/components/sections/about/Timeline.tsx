@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef, useSyncExternalStore } from "react";
+import { useScroll } from "motion/react";
 import * as m from "motion/react-m";
 
 import { Eyebrow } from "@/components/ui/primitives";
@@ -31,7 +33,19 @@ const milestones = [
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+const wide = "(min-width: 768px)";
+function subscribe(cb: () => void) {
+  const mq = window.matchMedia(wide);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+
 export function Timeline() {
+  const listRef = useRef<HTMLOListElement>(null);
+  // Phones: the line grows with the scroll. Wider screens: it draws across once.
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 75%", "end 55%"] });
+  const isWide = useSyncExternalStore(subscribe, () => window.matchMedia(wide).matches, () => true);
+
   return (
     <section aria-labelledby="story-title" className="section-y bg-paper">
       <div className="wrap">
@@ -42,13 +56,18 @@ export function Timeline() {
           </h2>
         </div>
 
-        <ol className="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-8">
-          {/* The line draws across as the timeline comes into view */}
+        <ol ref={listRef} className="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-8">
+          <span aria-hidden="true" className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-[2px] bg-line md:hidden" />
           <m.span
             aria-hidden="true"
-            className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-[2px] origin-top bg-gradient-to-b from-leaf-500 to-solar-500 md:left-0 md:top-[7px] md:h-[2px] md:w-full md:origin-left md:bg-gradient-to-r"
-            initial={{ scaleX: 0, scaleY: 0 }}
-            whileInView={{ scaleX: 1, scaleY: 1 }}
+            className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-[2px] origin-top bg-gradient-to-b from-leaf-500 to-solar-500 md:hidden"
+            style={{ scaleY: scrollYProgress }}
+          />
+          <m.span
+            aria-hidden="true"
+            className="absolute left-0 top-[7px] hidden h-[2px] w-full origin-left bg-gradient-to-r from-leaf-500 to-solar-500 md:block"
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
             viewport={{ once: true, margin: "0px 0px -20% 0px" }}
             transition={{ duration: 1.6, ease }}
           />
@@ -59,7 +78,7 @@ export function Timeline() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "0px 0px -20% 0px" }}
-              transition={{ duration: 0.8, delay: 0.25 + i * 0.22, ease }}
+              transition={{ duration: 0.8, delay: isWide ? 0.25 + i * 0.22 : 0.05, ease }}
             >
               <span
                 aria-hidden="true"
