@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { Drift } from "@/components/motion/Drift";
 import { MaskReveal, Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/primitives";
 import { photos } from "@/content/gallery";
@@ -63,13 +64,15 @@ export function Intro() {
                 delay={i * 0.1}
                 className="relative block h-[clamp(12rem,20vw,18rem)] overflow-hidden rounded-[var(--radius-card)] bg-forest-900"
               >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="(min-width: 640px) 33vw, 100vw"
-                  className="object-cover"
-                />
+                <Drift>
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(min-width: 640px) 33vw, 100vw"
+                    className="object-cover"
+                  />
+                </Drift>
               </MaskReveal>
             </li>
           ))}
@@ -88,7 +91,7 @@ export function Intro() {
 
           <Stagger as="ul" gap={0.09} className="grid gap-x-10 gap-y-8 sm:grid-cols-3 lg:col-span-7">
             {points.map((point) => (
-              <StaggerItem as="li" from="up" key={point.title} className="min-w-0">
+              <StaggerItem as="li" from="left" key={point.title} className="min-w-0">
                 <h3 className="text-[1.02rem] font-bold leading-snug tracking-[-0.015em] text-forest-800">
                   {point.title}
                 </h3>

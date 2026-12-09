@@ -1,5 +1,6 @@
 "use client";
 
+import { Drift } from "@/components/motion/Drift";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { animate, useInView, useReducedMotion } from "motion/react";
@@ -58,13 +59,15 @@ export function FiguresBand() {
   return (
     <section aria-labelledby="figures-title">
       <div className="relative isolate overflow-hidden bg-forest-950">
-        <Image
-          src={stock.panelsAgainstSky.src}
-          alt=""
-          fill
-          sizes="(min-width: 1600px) 1600px, 100vw"
-          className="-z-10 object-cover"
-        />
+        <Drift className="absolute inset-0 -z-10">
+          <Image
+            src={stock.panelsAgainstSky.src}
+            alt=""
+            fill
+            sizes="(min-width: 1600px) 1600px, 100vw"
+            className="-z-10 object-cover"
+          />
+        </Drift>
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-forest-950/88" />
         <div className="wrap py-16 sm:py-20">
           <h2 id="figures-title" className="sr-only">

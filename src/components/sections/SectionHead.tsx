@@ -1,4 +1,4 @@
-import { Reveal } from "@/components/motion/Reveal";
+import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 
 type SectionHeadProps = {
   /** Small warm label above the heading. */
@@ -28,12 +28,20 @@ export function SectionHead({
 }: SectionHeadProps) {
   const centred = align === "center";
   return (
-    <Reveal className={`${centred ? "section-head" : "max-w-2xl"} ${className}`}>
-      <p className={`eyebrow-accent ${tone === "light" ? "text-ember-300" : ""}`}>{eyebrow}</p>
-      <h2 id={id} className={`h-section mt-4 ${tone === "light" ? "text-white" : "text-forest-800"}`}>
-        {title}
-      </h2>
-      {lede && <p className={`lede mt-5 ${tone === "light" ? "!text-white/75" : ""}`}>{lede}</p>}
-    </Reveal>
+    <Stagger gap={0.12} className={`${centred ? "section-head" : "max-w-2xl"} ${className}`}>
+      <StaggerItem from={centred ? "scale" : "left"}>
+        <p className={`eyebrow-accent ${tone === "light" ? "text-ember-300" : ""}`}>{eyebrow}</p>
+      </StaggerItem>
+      <StaggerItem>
+        <h2 id={id} className={`h-section mt-4 ${tone === "light" ? "text-white" : "text-forest-800"}`}>
+          {title}
+        </h2>
+      </StaggerItem>
+      {lede && (
+        <StaggerItem>
+          <p className={`lede mt-5 ${tone === "light" ? "!text-white/75" : ""}`}>{lede}</p>
+        </StaggerItem>
+      )}
+    </Stagger>
   );
 }

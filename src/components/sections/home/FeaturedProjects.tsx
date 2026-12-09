@@ -40,7 +40,7 @@ export function FeaturedProjects() {
 
         <Stagger as="ul" gap={0.08} className="mt-9 border-t border-white/15">
           {featured.map((p) => (
-            <StaggerItem as="li" from="up" key={p.id} className="border-b border-white/15">
+            <StaggerItem as="li" from="left" key={p.id} className="border-b border-white/15">
               <article className="group grid items-baseline gap-x-8 gap-y-3 py-6 transition-colors duration-200 hover:bg-white/[0.04] lg:grid-cols-12 lg:py-7">
                 {/* Figure */}
                 <div className="min-w-0 transition-transform duration-200 delay-[60ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 lg:col-span-3">

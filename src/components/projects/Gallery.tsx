@@ -50,7 +50,14 @@ export function Gallery() {
         {shown.map((photo, i) => {
           const feature = i === 0;
           return (
-            <li key={photo.src} className={feature ? "col-span-2 row-span-2" : undefined}>
+            <m.li
+              key={photo.src}
+              className={feature ? "col-span-2 row-span-2" : undefined}
+              initial={{ opacity: 0, y: 28, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+              transition={{ duration: 0.7, delay: (i % 4) * 0.07, ease: [0.22, 1, 0.36, 1] }}
+            >
               <button
                 type="button"
                 onClick={() => setOpenIndex(i)}
@@ -82,7 +89,7 @@ export function Gallery() {
                   <Expand className="size-4 shrink-0" />
                 </span>
               </button>
-            </li>
+            </m.li>
           );
         })}
       </m.ul>

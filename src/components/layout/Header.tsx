@@ -216,11 +216,11 @@ export function Header() {
                 <ArrowRight className="arrow size-4" aria-hidden="true" />
               </Link>
               <div className="grid grid-cols-2 gap-3">
-                <a href={`tel:${company.phones[0].tel}`} className="btn btn-outline w-full">
+                <a href={`tel:${company.phones[0].tel}`} className="btn btn-outline w-full !px-3">
                   <Phone className="size-4" aria-hidden="true" />
                   Call us
                 </a>
-                <WhatsAppLink className="btn btn-outline w-full">
+                <WhatsAppLink className="btn btn-outline w-full !px-3">
                   <WhatsAppGlyph className="size-4" />
                   WhatsApp
                 </WhatsAppLink>

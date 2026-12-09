@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { Drift } from "@/components/motion/Drift";
 import { BadgeCheck, Quote } from "@/components/ui/glyphs";
 
 import { MaskReveal, Reveal } from "@/components/motion/Reveal";
@@ -98,13 +99,15 @@ export default function AboutPage() {
             {/* A portrait photograph wants a portrait slot: shown at 3:4 so
                 the frame is nearly the picture's own shape. */}
             <MaskReveal className="relative aspect-[3/4] overflow-hidden rounded-[var(--radius-card)] lg:col-span-4">
-              <Image
-                src={stock.linesmen.src}
-                alt={stock.linesmen.alt}
-                fill
-                sizes="(min-width: 1024px) 420px, 100vw"
-                className="object-cover"
-              />
+              <Drift>
+                <Image
+                  src={stock.linesmen.src}
+                  alt={stock.linesmen.alt}
+                  fill
+                  sizes="(min-width: 1024px) 420px, 100vw"
+                  className="object-cover"
+                />
+              </Drift>
             </MaskReveal>
             <div className="grid gap-14 lg:col-span-8">
             <Reveal>
@@ -156,7 +159,9 @@ export default function AboutPage() {
             </div>
           </Reveal>
           <MaskReveal className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] lg:col-span-5">
-            <Image src={photos.stairwell.src} alt={photos.stairwell.alt} fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
+            <Drift>
+              <Image src={photos.stairwell.src} alt={photos.stairwell.alt} fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
+            </Drift>
           </MaskReveal>
         </div>
       </section>
@@ -175,13 +180,15 @@ export default function AboutPage() {
             </p>
           </Reveal>
           <MaskReveal className="relative aspect-[3/4] overflow-hidden rounded-[var(--radius-card)] lg:col-span-4 lg:col-start-9">
-            <Image
-              src={stock.installerFittingPanel.src}
-              alt={stock.installerFittingPanel.alt}
-              fill
-              sizes="(min-width: 1024px) 420px, 100vw"
-              className="object-cover"
-            />
+            <Drift>
+              <Image
+                src={stock.installerFittingPanel.src}
+                alt={stock.installerFittingPanel.alt}
+                fill
+                sizes="(min-width: 1024px) 420px, 100vw"
+                className="object-cover"
+              />
+            </Drift>
           </MaskReveal>
           </div>
           <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

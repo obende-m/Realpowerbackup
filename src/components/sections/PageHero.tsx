@@ -1,5 +1,6 @@
 "use client";
 
+import { Drift } from "@/components/motion/Drift";
 import Image from "next/image";
 import Link from "next/link";
 import * as m from "motion/react-m";
@@ -41,16 +42,25 @@ export function PageHero({
       {/* Banner */}
       <section aria-label={crumb} className="relative isolate mt-[var(--chrome-h)] overflow-hidden bg-forest-950">
         {photo && (
-          <Image
-            src={photo.src}
-            alt=""
-            fill
-            preload
-            quality={80}
-            sizes="100vw"
-            className="-z-10 object-cover"
-            style={{ objectPosition: photoPosition }}
-          />
+          <Drift className="absolute inset-0 -z-10" amount={10}>
+            <m.div
+              className="absolute inset-0"
+              initial={{ scale: 1.12 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Image
+                src={photo.src}
+                alt=""
+                fill
+                preload
+                quality={80}
+                sizes="100vw"
+                className="object-cover"
+                style={{ objectPosition: photoPosition }}
+              />
+            </m.div>
+          </Drift>
         )}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-forest-950/70" />
         <div className="wrap flex flex-col gap-2 py-9 sm:flex-row sm:items-center sm:justify-between sm:py-12">

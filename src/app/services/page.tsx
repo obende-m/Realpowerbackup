@@ -1,10 +1,11 @@
 import Image from "next/image";
+import { Drift } from "@/components/motion/Drift";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Check } from "@/components/ui/glyphs";
 
 import { MaskReveal, Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
-import { ScrollRail } from "@/components/motion/ScrollRail";
+import { CardDeck, type DeckStyle } from "@/components/motion/CardDeck";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { Icon } from "@/components/ui/Icon";
@@ -24,6 +25,14 @@ const ctaLabel: Record<string, string> = {
   "power-backup": "Enquire about backup power",
   electrical: "Enquire about electrical work",
   consultancy: "Book a consultation",
+};
+
+/** Each service area deals its cards differently on phones. */
+const deckStyle: Record<string, DeckStyle> = {
+  "renewable-energy": "fly",
+  "power-backup": "fall",
+  electrical: "shuffle",
+  consultancy: "rise",
 };
 
 const enquiryHref = (type: string) => `/contact?type=${encodeURIComponent(type)}#quote`;
@@ -95,45 +104,49 @@ export default function ServicesPage() {
                       flip ? "lg:order-1" : ""
                     }`}
                   >
-                    <Image
-                      src={cat.photo.src}
-                      alt={cat.photo.alt}
-                      fill
-                      sizes="(min-width: 1024px) 620px, 100vw"
-                      className="photo-zoom object-cover"
-                    />
+                    <Drift>
+                      <Image
+                        src={cat.photo.src}
+                        alt={cat.photo.alt}
+                        fill
+                        sizes="(min-width: 1024px) 620px, 100vw"
+                        className="photo-zoom object-cover"
+                      />
+                    </Drift>
                   </MaskReveal>
                 )}
               </div>
 
               <div className="mt-10 sm:mt-14">
-                <ScrollRail
+                <CardDeck
                   label={`${cat.title}: what is included`}
                   className="grid grid-cols-2 gap-4 lg:grid-cols-3"
+                  deck={deckStyle[cat.id] ?? "fly"}
                   lead={
                     cat.photo && (
                       // Phones: the section photo pins with its cards instead of sitting alone above them
-                      <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] bg-forest-900">
-                        <Image src={cat.photo.src} alt={cat.photo.alt} fill sizes="100vw" className="object-cover" />
+                      <div className="relative aspect-[16/9] overflow-hidden rounded-[var(--radius-card)] bg-forest-900">
+                        <Drift amount={5}>
+                          <Image src={cat.photo.src} alt={cat.photo.alt} fill sizes="100vw" className="object-cover" />
+                        </Drift>
                       </div>
                     )
                   }
-                >
-                {cat.items.map((item, i) => (
-                  <Reveal
-                    as="li"
-                    key={item.title}
-                    delay={(i % 3) * 0.06}
-                    className={`group rounded-[var(--radius-card)] border border-line p-6 sm:p-7 ${ci % 2 === 0 ? "bg-paper/70" : "bg-white"}`}
-                  >
-                    <span className="icon-tile">
-                      <Icon name={item.icon} className="size-6" />
-                    </span>
-                    <h3 className="mt-5 text-[1.12rem] font-bold tracking-[-0.015em] text-ink">{item.title}</h3>
-                    <p className="mt-1.5 text-[0.96rem] text-slate">{item.description}</p>
-                  </Reveal>
-                ))}
-                </ScrollRail>
+                  cards={cat.items.map((item) => ({
+                    key: item.title,
+                    className: `group rounded-[var(--radius-card)] border border-line p-6 sm:p-7 ${ci % 2 === 0 ? "bg-paper/70" : "bg-white"}`,
+                    phoneClassName: `rounded-[var(--radius-card)] border border-line p-6 ${ci % 2 === 0 ? "bg-white" : "bg-paper"}`,
+                    content: (
+                      <>
+                        <span className="icon-tile">
+                          <Icon name={item.icon} className="size-6" />
+                        </span>
+                        <h3 className="mt-5 text-[1.12rem] font-bold tracking-[-0.015em] text-ink">{item.title}</h3>
+                        <p className="mt-1.5 text-[0.96rem] text-slate">{item.description}</p>
+                      </>
+                    ),
+                  }))}
+                />
               </div>
             </div>
           </section>

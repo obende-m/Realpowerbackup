@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { Drift } from "@/components/motion/Drift";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { SectionHead } from "@/components/sections/SectionHead";
 import { ButtonLink } from "@/components/ui/primitives";
@@ -35,13 +36,15 @@ export function Process() {
       <div className="mx-auto grid max-w-[112rem] lg:grid-cols-2">
         {/* Half the section, as background */}
         <div className="relative h-[62vw] max-h-[26rem] bg-forest-900 sm:h-[48vw] lg:h-auto lg:max-h-none lg:min-h-[34rem]">
-          <Image
-            src={stock.installerDrillingPanel.src}
-            alt={stock.installerDrillingPanel.alt}
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover object-[50%_45%]"
-          />
+          <Drift className="absolute inset-0 overflow-hidden">
+            <Image
+              src={stock.installerDrillingPanel.src}
+              alt={stock.installerDrillingPanel.alt}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover object-[50%_45%]"
+            />
+          </Drift>
         </div>
 
         {/* The steps, held to the page's right gutter */}

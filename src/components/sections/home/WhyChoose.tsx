@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { Drift } from "@/components/motion/Drift";
 import { MaskReveal, Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { SectionHead } from "@/components/sections/SectionHead";
 import { Icon, type AnyIconName } from "@/components/ui/Icon";
@@ -48,13 +49,15 @@ export function WhyChoose() {
           <div className="flex flex-col gap-5 lg:col-span-6">
             {/* Shown whole at the photograph's own 4:3 proportions */}
             <MaskReveal className="group relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] bg-forest-900">
-              <Image
-                src={photos.firmanPair.src}
-                alt={photos.firmanPair.alt}
-                fill
-                sizes="(min-width: 1360px) 620px, (min-width: 1024px) 48vw, 100vw"
-                className="photo-zoom object-cover"
-              />
+              <Drift>
+                <Image
+                  src={photos.firmanPair.src}
+                  alt={photos.firmanPair.alt}
+                  fill
+                  sizes="(min-width: 1360px) 620px, (min-width: 1024px) 48vw, 100vw"
+                  className="photo-zoom object-cover"
+                />
+              </Drift>
             </MaskReveal>
             <Reveal className="group flex items-start gap-5 rounded-[var(--radius-card)] bg-forest-800 p-6 text-white sm:p-7">
               <span className="icon-tile !text-solar-400">
@@ -74,7 +77,7 @@ export function WhyChoose() {
 
           <Stagger as="ul" gap={0.09} className="flex flex-col justify-between border-t border-line lg:col-span-6">
             {reasons.map((r) => (
-              <StaggerItem as="li" from="up" key={r.title} className="group flex gap-5 border-b border-line py-6">
+              <StaggerItem as="li" from="right" key={r.title} className="group flex gap-5 border-b border-line py-6">
                 <span className="icon-tile">
                   <Icon name={r.icon} className="size-6" />
                 </span>

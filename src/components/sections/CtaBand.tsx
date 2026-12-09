@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Drift } from "@/components/motion/Drift";
 import { ArrowRight } from "lucide-react";
 import { Phone } from "@/components/ui/glyphs";
 import Link from "next/link";
@@ -22,13 +23,15 @@ export function CtaBand({
   return (
     <section aria-labelledby="cta-title">
       <div className="relative isolate overflow-hidden bg-forest-900">
-        <Image
-          src={stock.arrayRowsBlueSky.src}
-          alt=""
-          fill
-          sizes="(min-width: 1600px) 1600px, 100vw"
-          className="-z-10 object-cover"
-        />
+        <Drift className="absolute inset-0 -z-10">
+          <Image
+            src={stock.arrayRowsBlueSky.src}
+            alt=""
+            fill
+            sizes="(min-width: 1600px) 1600px, 100vw"
+            className="-z-10 object-cover"
+          />
+        </Drift>
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-950/95 via-forest-950/85 to-forest-950/60"
