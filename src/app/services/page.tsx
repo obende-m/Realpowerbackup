@@ -8,8 +8,8 @@ import { ScrollRail } from "@/components/motion/ScrollRail";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { Icon } from "@/components/ui/Icon";
-import { photos } from "@/content/gallery";
 import { serviceCategories } from "@/content/services";
+import { stock } from "@/content/stock";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -36,7 +36,7 @@ export default function ServicesPage() {
         title="Every part of your power system,"
         accent="handled by one team."
         lede="Design, supply, installation, maintenance and repair across four service areas, from a single home inverter to institutional solar projects."
-        photo={photos.stoneCoated}
+        photo={stock.solarFarm}
       >
         <ul className="mt-8 flex flex-wrap gap-2">
           {serviceCategories.map((c) => (
@@ -68,13 +68,14 @@ export default function ServicesPage() {
                   <span className="icon-tile [&_svg]:!size-14">
                     <Icon name={cat.icon} className="size-7" />
                   </span>
-                  <h2 id={`${cat.id}-title`} className="h-section mt-6 text-forest-800">
+                  <p className="eyebrow-accent mt-6">{`0${ci + 1}`} — Service area</p>
+                  <h2 id={`${cat.id}-title`} className="h-section mt-3 text-forest-800">
                     {cat.title}
                   </h2>
                   <p className="lede mt-5">{cat.intro}</p>
                   <Stagger as="ul" gap={0.09} delay={0.2} className="mt-7 space-y-3">
                     {cat.benefits.map((b) => (
-                      <StaggerItem as="li" from="left" key={b} className="flex gap-3 text-ink/85">
+                      <StaggerItem as="li" from="up" key={b} className="flex gap-3 text-ink/85">
                         <span className="mt-1 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-leaf-100">
                           <Check className="size-3 text-forest-800" aria-hidden="true" />
                         </span>
@@ -143,7 +144,6 @@ export default function ServicesPage() {
         title="Not sure which service you need?"
         body="Tell us what you want to power. Our engineers will assess your needs and recommend the right combination of solar, backup and electrical work."
         action="Talk to Our Technical Team"
-        photo={photos.parapet}
       />
     </>
   );

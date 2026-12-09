@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Icon, type AnyIconName } from "@/components/ui/Icon";
 import { Handshake, MapPin } from "@/components/ui/glyphs";
 import { projects, sectorLabel, type ProjectSector } from "@/content/projects";
@@ -15,14 +15,15 @@ const sectorIcon: Record<ProjectSector, AnyIconName> = {
 };
 
 /**
- * Homepage project highlights: four record entries led by their headline figure.
- * On phones the cards pin under the header and stack over one another.
+ * Homepage project highlights, set as a register rather than as cards: one
+ * ruled row per entry, figure first, with the delivery role stated where the
+ * work came through another firm.
  */
 export function FeaturedProjects() {
   const featured = projects.filter((p) => p.featured);
   return (
-    <section aria-labelledby="projects-title" className="section-y relative overflow-clip bg-forest-900 text-white">
-      <div className="wrap relative">
+    <section aria-labelledby="projects-title" className="section-y bg-forest-900 text-white">
+      <div className="wrap">
         <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <h2 id="projects-title" className="h-section text-white">
@@ -37,48 +38,49 @@ export function FeaturedProjects() {
           </div>
         </Reveal>
 
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:gap-5 xl:grid-cols-4">
-          {featured.map((p, i) => (
-            <Reveal
-              as="li"
-              key={p.id}
-              delay={(i % 4) * 0.08}
-              className="stack-card"
-              style={{ "--i": i } as React.CSSProperties}
-            >
-              <article className="group flex h-full flex-col rounded-[var(--radius-card)] bg-white/[0.05] p-6 ring-1 ring-white/10 max-sm:bg-forest-800 max-sm:shadow-[0_-20px_40px_-28px_rgba(0,0,0,0.75)] transition-[background-color,transform,box-shadow] duration-500 hover:-translate-y-1 hover:bg-white/[0.09] hover:ring-solar-500/40 sm:p-7">
-                <div className="flex items-center gap-2.5 text-white/60">
-                  <Icon name={sectorIcon[p.sector]} className="size-5 text-solar-400" />
-                  <span className="font-mono text-[0.72rem] uppercase tracking-[0.14em]">{sectorLabel[p.sector]}</span>
-                </div>
-                {p.highlight && (
-                  <p className="font-display mt-10 whitespace-nowrap text-[clamp(2.5rem,3.5vw,3.3rem)] font-bold leading-none text-solar-400">
-                    {p.highlight}
+        <Stagger as="ul" gap={0.08} className="mt-9 border-t border-white/15">
+          {featured.map((p) => (
+            <StaggerItem as="li" from="up" key={p.id} className="border-b border-white/15">
+              <article className="group grid items-baseline gap-x-8 gap-y-3 py-6 transition-colors duration-200 hover:bg-white/[0.04] lg:grid-cols-12 lg:py-7">
+                {/* Figure */}
+                <div className="min-w-0 transition-transform duration-200 delay-[60ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 lg:col-span-3">
+                  <p className="flex items-center gap-2.5 text-[0.72rem] uppercase tracking-[0.16em] text-ember-300">
+                    <Icon name={sectorIcon[p.sector]} className="size-4 shrink-0" />
+                    {sectorLabel[p.sector]}
                   </p>
-                )}
-                <h3 className="mt-5 text-[1.15rem] font-bold leading-snug tracking-[-0.015em] text-white">
-                  {p.client}
-                </h3>
-                <p className="mt-2 flex-1 text-[0.94rem] leading-relaxed text-white/70">{p.scope}</p>
-                <div className="mt-6 space-y-3 border-t border-white/10 pt-4">
-                  <p className="flex items-center gap-1.5 text-sm text-white/80">
-                    <MapPin className="size-4 shrink-0 text-solar-400" />
+                  {p.highlight && (
+                    <p className="font-display mt-3 text-[clamp(2.4rem,3.6vw,3.4rem)] font-bold leading-none tracking-[-0.03em] text-white">
+                      {p.highlight}
+                    </p>
+                  )}
+                </div>
+
+                {/* Client and scope */}
+                <div className="min-w-0 lg:col-span-6">
+                  <h3 className="text-[1.2rem] font-bold leading-snug tracking-[-0.02em] text-white">{p.client}</h3>
+                  <p className="mt-2 max-w-[56ch] text-[0.96rem] leading-relaxed text-white/70">{p.scope}</p>
+                </div>
+
+                {/* Where, and on whose paper */}
+                <div className="min-w-0 space-y-2.5 lg:col-span-3">
+                  <p className="flex items-start gap-2 text-sm text-white/80">
+                    <MapPin className="mt-0.5 size-4 shrink-0 text-ember-300" />
                     {p.location}
                   </p>
                   {p.role && (
-                    <p className="flex items-start gap-1.5 text-[0.82rem] font-semibold leading-snug text-solar-400">
-                      <Handshake className="mt-px size-4 shrink-0" />
+                    <p className="flex items-start gap-2 text-[0.84rem] font-semibold leading-snug text-ember-300">
+                      <Handshake className="mt-0.5 size-4 shrink-0" />
                       {p.role}
                     </p>
                   )}
                 </div>
               </article>
-            </Reveal>
+            </StaggerItem>
           ))}
-        </ul>
+        </Stagger>
 
-        <Reveal className="mt-12 flex justify-center">
-          <Link href="/projects" className="btn btn-solar">
+        <Reveal className="mt-10">
+          <Link href="/projects" className="btn btn-ember">
             View All Projects
             <ArrowRight className="arrow size-[1.05rem]" aria-hidden="true" />
           </Link>

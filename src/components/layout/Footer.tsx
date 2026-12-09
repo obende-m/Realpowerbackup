@@ -15,16 +15,8 @@ export async function Footer() {
   const year = await currentYear();
   return (
     <footer className="relative overflow-hidden border-t border-line bg-paper text-ink">
-      <div className="wrap pt-20 sm:pt-24">
-        {/* Tagline statement */}
-        <div className="border-b border-line pb-14">
-          <p className="font-display text-[clamp(2.4rem,5.4vw,4.8rem)] font-bold leading-[0.98] tracking-[-0.038em] text-forest-800">
-            Powering Homes, Empowering Businesses,{" "}
-            <span className="text-leaf-500">Sustaining the Future.</span>
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-14 lg:grid-cols-12">
+      <div className="wrap">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-14 lg:grid-cols-12 lg:py-16">
           <div className="col-span-2 lg:col-span-4">
             <Logo className="h-12 w-auto" />
             <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-slate">

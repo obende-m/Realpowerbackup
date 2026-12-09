@@ -31,7 +31,7 @@ export function FilterTabs({
               type="button"
               aria-pressed={active}
               onClick={() => onChange(o.id)}
-              className={`relative inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors duration-300 ${
+              className={`relative inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors duration-200 ${
                 active
                   ? dark
                     ? "text-forest-950"
@@ -45,7 +45,7 @@ export function FilterTabs({
                 <m.span
                   layoutId={pillId}
                   aria-hidden="true"
-                  className={`absolute inset-0 rounded-full ${dark ? "bg-solar-500" : "bg-forest-800"}`}
+                  className={`absolute inset-0 rounded-full ${dark ? "bg-ember-500" : "bg-forest-800"}`}
                   transition={{ type: "spring", stiffness: 420, damping: 36 }}
                 />
               )}

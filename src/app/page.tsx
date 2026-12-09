@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 
 import { CtaBand } from "@/components/sections/CtaBand";
+import { SectionHead } from "@/components/sections/SectionHead";
+import { Faq } from "@/components/sections/home/Faq";
 import { FeaturedProjects } from "@/components/sections/home/FeaturedProjects";
 import { Hero } from "@/components/sections/home/Hero";
 import { Intro } from "@/components/sections/home/Intro";
+import { Process } from "@/components/sections/home/Process";
 import { Sectors } from "@/components/sections/home/Sectors";
 import { ServicesIndex } from "@/components/sections/home/ServicesIndex";
-import { Stats } from "@/components/sections/home/Stats";
 import { WhyChoose } from "@/components/sections/home/WhyChoose";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/primitives";
@@ -23,36 +25,32 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <FeaturedProjects />
       <Intro />
+      <FeaturedProjects />
 
-      <section aria-labelledby="services-title" className="section-y bg-paper">
+      <section aria-labelledby="services-title" className="section-y bg-white">
         <div className="wrap">
-          <Reveal className="mb-14 grid gap-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <h2 id="services-title" className="h-section text-forest-800">
-                Complete energy solutions. One experienced team.
-              </h2>
-            </div>
-            <div className="lg:col-span-5">
-              <p className="lede">
-                Design, supply, installation, maintenance and repair for solar, backup and electrical systems of every
-                size.
-              </p>
-              <div className="mt-6">
-                <ButtonLink href="/services" variant="outline" arrow>
-                  All services
-                </ButtonLink>
-              </div>
-            </div>
+          <SectionHead
+            id="services-title"
+            eyebrow="What we do"
+            title="Complete energy solutions. One experienced team."
+            lede="Design, supply, installation, maintenance and repair for solar, backup and electrical systems of every size."
+          />
+          <div className="mt-11 lg:mt-12">
+            <ServicesIndex />
+          </div>
+          <Reveal className="mt-12 text-center">
+            <ButtonLink href="/services" variant="outline" arrow>
+              All services
+            </ButtonLink>
           </Reveal>
-          <ServicesIndex />
         </div>
       </section>
 
+      <Process />
       <WhyChoose />
-      <Stats />
       <Sectors />
+      <Faq />
       <CtaBand />
     </>
   );

@@ -84,7 +84,7 @@ export function Logo({
       <Image
         src={logo}
         alt={company.legalName}
-        className={`logo-img transition-opacity duration-500 ${light ? "opacity-0" : "opacity-100"} ${className}`}
+        className={`logo-img transition-opacity duration-400 ${light ? "opacity-0" : "opacity-100"} ${className}`}
         sizes="200px"
         quality={85}
         loading={priority ? "eager" : "lazy"}
@@ -93,7 +93,7 @@ export function Logo({
         src={logoWhite}
         alt=""
         aria-hidden="true"
-        className={`logo-img absolute inset-0 transition-opacity duration-500 ${light ? "opacity-100" : "opacity-0"} ${className}`}
+        className={`logo-img absolute inset-0 transition-opacity duration-400 ${light ? "opacity-100" : "opacity-0"} ${className}`}
         sizes="200px"
         quality={85}
         loading={priority ? "eager" : "lazy"}

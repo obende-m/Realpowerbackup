@@ -54,39 +54,48 @@ export function Timeline() {
           </h2>
         </div>
 
-        <ol ref={listRef} className="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-8">
+        <ol ref={listRef} className="relative mt-11 grid gap-10 md:grid-cols-4 md:gap-8">
           <span aria-hidden="true" className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-[2px] bg-line md:hidden" />
           <m.span
             aria-hidden="true"
-            className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-[2px] origin-top bg-gradient-to-b from-leaf-500 to-solar-500 md:hidden"
+            className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-[2px] origin-top bg-gradient-to-b from-ember-500 to-ember-300 md:hidden"
             style={{ scaleY: scrollYProgress }}
           />
+          <span aria-hidden="true" className="absolute left-0 top-[7px] hidden h-[2px] w-full bg-line md:block" />
           <m.span
             aria-hidden="true"
-            className="absolute left-0 top-[7px] hidden h-[2px] w-full origin-left bg-gradient-to-r from-leaf-500 to-solar-500 md:block"
+            className="absolute left-0 top-[7px] hidden h-[2px] w-full origin-left bg-gradient-to-r from-ember-500 to-ember-300 md:block"
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true, margin: "0px 0px -20% 0px" }}
-            transition={{ duration: 1.6, ease }}
+            transition={{ duration: 1.2, ease }}
           />
           {milestones.map((item, i) => (
             <m.li
               key={item.marker}
-              className="relative pl-10 md:pl-0 md:pt-12"
+              className="group relative pl-10 md:pl-0 md:pt-11"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "0px 0px -20% 0px" }}
-              transition={{ duration: 0.8, delay: isWide ? 0.25 + i * 0.22 : 0.05, ease }}
+              transition={{ duration: 0.8, delay: isWide ? 0.2 + i * 0.14 : 0.05, ease }}
             >
+              {/* The node answers the pointer: it fills and grows on its own entry. */}
               <span
                 aria-hidden="true"
-                className={`absolute left-0 top-1 size-4 rounded-full border-[3px] md:top-0 ${
-                  i === milestones.length - 1 ? "border-solar-500 bg-solar-500" : "border-leaf-500 bg-paper"
-                }`}
+                className="absolute left-0 top-1 size-4 rounded-full border-[3px] border-ember-500 bg-paper transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-125 group-hover:bg-ember-500 md:top-0"
               />
-              <p className="font-mono text-sm font-medium uppercase tracking-[0.12em] text-leaf-600">{item.marker}</p>
-              <h3 className="mt-3 text-[1.25rem] font-bold leading-snug tracking-[-0.02em] text-forest-800">{item.title}</h3>
-              <p className="mt-2 text-[0.97rem] text-slate">{item.body}</p>
+              {/* A short riser drops from the node to the entry on hover. */}
+              <span
+                aria-hidden="true"
+                className="absolute left-[7px] top-4 hidden h-6 w-[2px] origin-top scale-y-0 bg-ember-500 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100 md:block"
+              />
+              <div className="transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5">
+                <p className="font-mono text-sm font-medium uppercase tracking-[0.12em] text-ember-700">{item.marker}</p>
+                <h3 className="mt-3 text-[1.18rem] font-bold leading-snug tracking-[-0.02em] text-forest-800 transition-colors duration-200 group-hover:text-ember-700">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-slate">{item.body}</p>
+              </div>
             </m.li>
           ))}
         </ol>

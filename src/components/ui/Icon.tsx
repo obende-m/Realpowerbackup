@@ -79,7 +79,16 @@ const icons = {
 
 export type AnyIconName = keyof typeof icons;
 
-export function Icon({ name, className }: { name: AnyIconName; className?: string }) {
+export function Icon({
+  name,
+  className,
+  weight = "fill",
+}: {
+  name: AnyIconName;
+  className?: string;
+  /** "duotone"/"regular" give the lighter outline look used in the services grid. */
+  weight?: "fill" | "regular" | "bold" | "duotone";
+}) {
   const Cmp = icons[name];
-  return <Cmp aria-hidden="true" weight="fill" className={className} />;
+  return <Cmp aria-hidden="true" weight={weight} className={className} />;
 }

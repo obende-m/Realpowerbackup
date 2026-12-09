@@ -3,9 +3,9 @@ import { Gallery } from "@/components/projects/Gallery";
 import { ProjectRecord } from "@/components/projects/ProjectRecord";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
-import { photos } from "@/content/gallery";
 import { clientSectors } from "@/content/projects";
 import { company } from "@/content/site";
+import { photos } from "@/content/gallery";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -22,8 +22,8 @@ export default function ProjectsPage() {
         crumb="Projects"
         title="Installed, commissioned"
         accent="and maintained."
-        photo={photos.engineerOnArray}
-        photoPosition="50% 12%"
+        photo={photos.largeFlat}
+        photoPosition="50% 45%"
         lede="Solar and backup power for national institutions, international organisations, communities, schools and homes. These are some of the projects behind our record."
       >
         <dl className="mt-8 grid grid-cols-3 gap-6 border-t border-forest-800/15 pt-6">
@@ -45,6 +45,7 @@ export default function ProjectsPage() {
         <div className="wrap">
           <Reveal className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
+              <p className="eyebrow-accent mb-4">Our record</p>
               <h2 id="record-title" className="h-section text-forest-800">
                 From the Federal Secretariat to family homes.
               </h2>
@@ -76,12 +77,13 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      <div className="h-4 bg-white" aria-hidden="true" />
+      {/* The gallery and the CTA are both dark, so they need a seam. A brand
+          rule reads as a deliberate divider; a white sliver read as a gap. */}
+      <div className="h-1 bg-ember-500" aria-hidden="true" />
       <CtaBand
         title="Your project could be next."
         body="From a single home to sites across the country, we bring the same engineering care to every installation."
         action="Request a Quote"
-        photo={photos.courtyardWide}
       />
     </>
   );

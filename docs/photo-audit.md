@@ -4,6 +4,18 @@ The originals in `../images/` are unchanged. The enhanced copies are in `public/
 
 **Applied to every used photo:** partial white balance, gentle levels with minimal highlight clipping, +6% contrast and colour, light sharpening, and a long-edge cap of 1920 px.
 
+**Second pass (refinement), by `scripts/refine-images.py`:** the originals were no longer
+available, so this pass ran on the enhanced copies above and deliberately added no further
+global contrast or saturation. Per image, measured rather than fixed: shadow recovery and
+highlight rolloff scaled to the actual clipping, local contrast on the luminance channel,
+chroma denoise to clear WhatsApp colour blotching, thresholded luminance-only sharpening,
+and re-encoding at quality 92 with no chroma subsampling to stop generation loss.
+
+**Not done:** no upscaling. Most of these files are 780-1280 px on the long edge because
+WhatsApp compressed them in transit. Resampling up would invent detail that was never
+photographed. Higher-resolution copies taken straight off the phone remain the only real
+fix, and are still worth requesting.
+
 **Watermark check:** every image was inspected at full resolution. No camera-brand watermarks (e.g. "TECNO Spark 7 Pro") were present. Manufacturer logos on the equipment (Felicity Solar, Firman) are part of the installations and were kept.
 
 ## Used on the website (26)
