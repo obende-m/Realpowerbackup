@@ -10,6 +10,9 @@ import type { Photo } from "@/content/gallery";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 type PageHeroProps = {
+  /** Optional warm label above the headline. Omitted by default: the
+   * banner directly above already names the page. */
+  eyebrow?: string;
   title: string;
   accent?: string;
   lede: string;
@@ -19,88 +22,122 @@ type PageHeroProps = {
   children?: React.ReactNode;
 };
 
-/** Shared header for inner pages: breadcrumb, headline and an optional photograph. */
-export function PageHero({ title, accent, lede, crumb, photo, photoPosition = "50% 50%", children }: PageHeroProps) {
+/**
+ * Inner-page header: a compact dark photographic banner carrying the page
+ * name and breadcrumb, then the headline and lede on paper beneath it.
+ */
+export function PageHero({
+  eyebrow,
+  title,
+  accent,
+  lede,
+  crumb,
+  photo,
+  photoPosition = "50% 50%",
+  children,
+}: PageHeroProps) {
   return (
-    <section aria-labelledby="page-title" className="relative overflow-hidden bg-paper pt-[calc(var(--header-h)+2rem)] sm:pt-[calc(var(--header-h)+3rem)]">
-      <div className="wrap pb-14 sm:pb-20">
-        <nav aria-label="Breadcrumb">
-          <ol className="flex items-center gap-1.5 text-sm text-slate">
-            <li>
-              <Link href="/" className="link-draw hover:text-forest-800">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">
-              <ChevronRight className="size-3.5 text-mist" />
-            </li>
-            <li aria-current="page" className="font-semibold text-forest-800">
-              {crumb}
-            </li>
-          </ol>
-        </nav>
+    <>
+      {/* Banner */}
+      <section aria-label={crumb} className="relative isolate mt-[var(--chrome-h)] overflow-hidden bg-forest-950">
+        {photo && (
+          <Image
+            src={photo.src}
+            alt=""
+            fill
+            preload
+            quality={80}
+            sizes="100vw"
+            className="-z-10 object-cover"
+            style={{ objectPosition: photoPosition }}
+          />
+        )}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-forest-950/70" />
+        <div className="wrap flex flex-col gap-2 py-9 sm:flex-row sm:items-center sm:justify-between sm:py-12">
+          <p className="text-[0.95rem] font-bold uppercase tracking-[0.18em] text-white sm:text-[1.05rem]">{crumb}</p>
+          <nav aria-label="Breadcrumb">
+            <ol className="flex items-center gap-1.5 text-sm text-white/70">
+              <li>
+                <Link href="/" className="link-draw hover:text-white">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">
+                <ChevronRight className="size-3.5" />
+              </li>
+              <li aria-current="page" className="font-semibold text-white">
+                {crumb}
+              </li>
+            </ol>
+          </nav>
+        </div>
+      </section>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
-          <div className="lg:col-span-7">
-            <h1 id="page-title" className="text-[clamp(2.7rem,5.4vw,4.75rem)] font-bold leading-[0.96] tracking-[-0.03em] text-forest-800">
-              <span className="block overflow-hidden pb-[0.06em]">
-                <m.span className="block" initial={{ y: "105%" }} animate={{ y: "0%" }} transition={{ duration: 0.95, delay: 0.08, ease }}>
-                  {title}
-                </m.span>
-              </span>
-              {accent && (
+      {/* Headline */}
+      <section aria-labelledby="page-title" className="bg-paper">
+        <div className="wrap py-12 sm:py-16">
+          <div className="max-w-[58rem]">
+            <div>
+              {eyebrow && (
+                <m.p
+                  className="eyebrow-accent mb-4"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, ease }}
+                >
+                  {eyebrow}
+                </m.p>
+              )}
+              <h1
+                id="page-title"
+                className="max-w-[17ch] text-[clamp(2.7rem,5.4vw,4.75rem)] font-bold leading-[0.96] tracking-[-0.03em] text-forest-800"
+              >
                 <span className="block overflow-hidden pb-[0.06em]">
                   <m.span
-                    className="block text-leaf-500"
+                    className="block"
                     initial={{ y: "105%" }}
                     animate={{ y: "0%" }}
-                    transition={{ duration: 0.95, delay: 0.18, ease }}
+                    transition={{ duration: 0.95, delay: 0.08, ease }}
                   >
-                    {accent}
+                    {title}
                   </m.span>
                 </span>
+                {accent && (
+                  <span className="block overflow-hidden pb-[0.06em]">
+                    <m.span
+                      className="block text-leaf-500"
+                      initial={{ y: "105%" }}
+                      animate={{ y: "0%" }}
+                      transition={{ duration: 0.95, delay: 0.18, ease }}
+                    >
+                      {accent}
+                    </m.span>
+                  </span>
+                )}
+              </h1>
+            </div>
+            <div className="mt-6">
+              <m.p
+                className="lede max-w-[52ch]"
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.3, ease }}
+              >
+                {lede}
+              </m.p>
+              {children && (
+                <m.div
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.45, ease }}
+                >
+                  {children}
+                </m.div>
               )}
-            </h1>
-          </div>
-          <div className="lg:col-span-5 lg:pb-2">
-            <m.p
-              className="lede max-w-xl"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.35, ease }}
-            >
-              {lede}
-            </m.p>
-            {children && (
-              <m.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.45, ease }}>
-                {children}
-              </m.div>
-            )}
+            </div>
           </div>
         </div>
-
-        {photo && (
-          <m.div
-            className="relative mt-10 h-[clamp(220px,34vw,460px)] overflow-hidden rounded-[var(--radius-card)] bg-forest-900 sm:mt-14"
-            initial={{ clipPath: "inset(14% 4% 0% 4% round 14px)", opacity: 0 }}
-            animate={{ clipPath: "inset(0% 0% 0% 0% round 14px)", opacity: 1 }}
-            transition={{ duration: 1.2, delay: 0.2, ease }}
-          >
-            <m.div className="relative size-full" initial={{ scale: 1.1 }} animate={{ scale: 1 }} transition={{ duration: 1.6, delay: 0.2, ease }}>
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                preload
-                quality={85}
-                sizes="(min-width: 1360px) 1280px, 100vw"
-                className="object-cover"
-                style={{ objectPosition: photoPosition }}
-              />
-            </m.div>
-          </m.div>
-        )}
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

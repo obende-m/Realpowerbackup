@@ -11,6 +11,7 @@ import { Mail, Phone } from "@/components/ui/glyphs";
 import { company, navigation } from "@/content/site";
 import { WhatsAppGlyph, WhatsAppLink } from "@/components/ui/primitives";
 import { Logo } from "./Logo";
+import { TopBar } from "./TopBar";
 
 const isActive = (pathname: string, href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
@@ -51,9 +52,12 @@ export function Header() {
     };
   }, [open]);
 
-  const solid = scrolled || open;
-  // The homepage opens on a full-screen photograph: the bar is see-through with white text until scrolled.
-  const overPhoto = pathname === "/" && !solid;
+  // Only the home page puts a photograph behind the bar: its hero is built to
+  // be seen through. Every inner page carries a solid white bar and starts its
+  // banner photograph underneath it.
+  const overHero = pathname === "/";
+  const solid = !overHero || scrolled || open;
+  const overPhoto = !solid;
 
   return (
     <>
@@ -64,17 +68,30 @@ export function Header() {
         Skip to content
       </a>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-500 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-400 ${
           solid
             ? "border-b border-line/80 bg-white/92 shadow-[0_10px_30px_-24px_rgba(6,51,31,0.45)] backdrop-blur-md"
             : "border-b border-transparent bg-transparent"
         }`}
       >
+        {/* Contact strip; it rolls up out of the way once the page is scrolled.
+            Collapsed with grid rows rather than height: the strip is fixed, so
+            this stays inside the header and never reflows the page. */}
+        <div
+          className={`grid overflow-hidden transition-[grid-template-rows] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            scrolled ? "grid-rows-[0fr]" : "grid-rows-[1fr]"
+          }`}
+        >
+          <div className="min-h-0 overflow-hidden">
+            <TopBar light={overPhoto} />
+          </div>
+        </div>
+
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
           <Logo className="h-11 w-auto sm:h-[3.25rem]" priority light={overPhoto} onNavigate={() => setOpen(false)} />
 
-          <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-1 xl:gap-2">
+          <nav aria-label="Main" className="ml-auto hidden lg:block">
+            <ul className="flex items-center gap-4 xl:gap-7">
               {navigation.map((item) => {
                 const active = isActive(pathname, item.href);
                 return (
@@ -82,7 +99,7 @@ export function Header() {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`group relative inline-flex min-h-11 items-center whitespace-nowrap px-2.5 text-[0.92rem] xl:px-3 xl:text-[0.95rem] font-semibold transition-colors ${
+                      className={`group relative inline-flex min-h-11 items-center whitespace-nowrap text-[0.78rem] uppercase tracking-[0.11em] xl:text-[0.82rem] font-bold transition-colors ${
                         overPhoto
                           ? active
                             ? "text-white"
@@ -95,7 +112,7 @@ export function Header() {
                       {item.label}
                       <span
                         aria-hidden="true"
-                        className={`absolute inset-x-3 bottom-1.5 h-[2px] origin-left rounded-full bg-solar-500 transition-transform duration-300 ${
+                        className={`absolute inset-x-0 bottom-1.5 h-[2px] origin-left rounded-full bg-ember-500 transition-transform duration-200 ${
                           active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                         }`}
                       />
@@ -106,8 +123,8 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-3">
-            <Link href="/contact#quote" className="btn btn-solar hidden !min-h-11 !px-5 text-[0.92rem] sm:inline-flex">
+          <div className="flex items-center gap-3 lg:ml-8">
+            <Link href="/contact#quote" className="btn btn-ember hidden !min-h-11 !px-6 !text-[0.78rem] sm:inline-flex">
               Request a Quote
               <ArrowRight className="arrow size-4" aria-hidden="true" />
             </Link>
@@ -126,13 +143,13 @@ export function Header() {
             >
               <span aria-hidden="true" className="relative block h-3 w-5">
                 <span
-                  className={`absolute left-0 h-[2px] w-5 rounded bg-current transition-all duration-300 ${open ? "top-[5px] rotate-45" : "top-0"}`}
+                  className={`absolute left-0 h-[2px] w-5 rounded bg-current transition-all duration-200 ${open ? "top-[5px] rotate-45" : "top-0"}`}
                 />
                 <span
                   className={`absolute left-0 top-[5px] h-[2px] w-5 rounded bg-current transition-opacity duration-200 ${open ? "opacity-0" : ""}`}
                 />
                 <span
-                  className={`absolute left-0 h-[2px] w-5 rounded bg-current transition-all duration-300 ${open ? "top-[5px] -rotate-45" : "top-[10px]"}`}
+                  className={`absolute left-0 h-[2px] w-5 rounded bg-current transition-all duration-200 ${open ? "top-[5px] -rotate-45" : "top-[10px]"}`}
                 />
               </span>
             </button>
@@ -171,16 +188,16 @@ export function Header() {
                         className="group flex items-center justify-between py-4 text-[1.65rem] font-bold tracking-tight text-ink"
                       >
                         <span className={`flex items-center gap-3 ${active ? "text-forest-800" : ""}`}>
-                          {active && <span aria-hidden="true" className="size-2 rounded-full bg-solar-500" />}
+                          {active && <span aria-hidden="true" className="size-2 rounded-full bg-ember-500" />}
                           {item.label}
                         </span>
                         <span
                           aria-hidden="true"
-                          className={`inline-flex size-10 items-center justify-center rounded-full transition-colors duration-300 ${
+                          className={`inline-flex size-10 items-center justify-center rounded-full transition-colors duration-200 ${
                             active ? "bg-forest-800 text-white" : "bg-paper text-forest-800 group-hover:bg-forest-800 group-hover:text-white"
                           }`}
                         >
-                          <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                          <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                         </span>
                       </Link>
                     </m.li>
@@ -194,7 +211,7 @@ export function Header() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.45, duration: 0.4 }}
             >
-              <Link href="/contact#quote" className="btn btn-solar w-full">
+              <Link href="/contact#quote" className="btn btn-ember w-full">
                 Request a Quote
                 <ArrowRight className="arrow size-4" aria-hidden="true" />
               </Link>

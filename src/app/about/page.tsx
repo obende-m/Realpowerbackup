@@ -4,10 +4,12 @@ import { BadgeCheck, Quote } from "@/components/ui/glyphs";
 
 import { MaskReveal, Reveal } from "@/components/motion/Reveal";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { FiguresBand } from "@/components/sections/FiguresBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { Timeline } from "@/components/sections/about/Timeline";
 import { Icon, type AnyIconName } from "@/components/ui/Icon";
 import { photos } from "@/content/gallery";
+import { stock } from "@/content/stock";
 import { company } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -36,17 +38,31 @@ export default function AboutPage() {
         title="Engineering dependable power"
         accent="since 2007."
         lede="A Nigerian power technology and renewable energy company, delivering professionally designed, adequately sized and efficiently installed solar and power backup systems."
-        photo={photos.teamInstalling}
-        photoPosition="50% 35%"
+        photo={stock.groundArraySky}
       />
 
       {/* Company overview */}
       <section aria-labelledby="overview-title" className="section-y bg-white">
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
+            <p className="eyebrow-accent mb-4">The company</p>
             <h2 id="overview-title" className="h-section text-forest-800">
               One of Nigeria’s trusted names in power backup and solar.
             </h2>
+            {/* The registration facts, so the column carries record rather than air. */}
+            <dl className="mt-10 border-t border-line">
+              {[
+                ["Founded", String(company.founded)],
+                ["Formerly", company.formerName],
+                ["Registered", company.rcNumber],
+                ["Based in", "Abuja, Nigeria"],
+              ].map(([label, value]) => (
+                <div key={label} className="flex items-baseline justify-between gap-6 border-b border-line py-3.5">
+                  <dt className="text-[0.78rem] font-bold uppercase tracking-[0.14em] text-mist">{label}</dt>
+                  <dd className="text-right text-[0.98rem] font-semibold text-forest-800">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
           <Reveal delay={0.1} className="space-y-5 text-[1.05rem] text-slate lg:col-span-6 lg:col-start-7">
             <p className="lede !text-ink/85">
@@ -70,13 +86,27 @@ export default function AboutPage() {
 
       <Timeline />
 
+      <FiguresBand />
+
       {/* Vision & mission */}
       <section aria-labelledby="vm-title" className="relative overflow-hidden bg-forest-900 text-white">
         <div className="wrap section-y">
           <h2 id="vm-title" className="sr-only">
             Vision and mission
           </h2>
-          <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-x-16">
+            {/* A portrait photograph wants a portrait slot: shown at 3:4 so
+                the frame is nearly the picture's own shape. */}
+            <MaskReveal className="relative aspect-[3/4] overflow-hidden rounded-[var(--radius-card)] lg:col-span-4">
+              <Image
+                src={stock.linesmen.src}
+                alt={stock.linesmen.alt}
+                fill
+                sizes="(min-width: 1024px) 420px, 100vw"
+                className="object-cover"
+              />
+            </MaskReveal>
+            <div className="grid gap-14 lg:col-span-8">
             <Reveal>
               <h3 className="font-display text-[1.6rem] font-bold leading-none text-solar-400">Our vision</h3>
               <p className="font-display mt-6 text-[clamp(1.45rem,2.3vw,2rem)] font-semibold leading-[1.3] tracking-[-0.02em]">
@@ -85,7 +115,7 @@ export default function AboutPage() {
                 that is competitive with conventional power sources.
               </p>
             </Reveal>
-            <Reveal delay={0.12} className="lg:border-l lg:border-white/12 lg:pl-20">
+            <Reveal delay={0.12} className="border-t border-white/12 pt-12">
               <h3 className="font-display text-[1.6rem] font-bold leading-none text-solar-400">Our mission</h3>
               <p className="mt-6 text-[1.1rem] leading-relaxed text-white/90">
                 At {company.legalName}, our mission is to contribute to the growth and development of the renewable energy
@@ -98,6 +128,7 @@ export default function AboutPage() {
                 environmental sustainability.
               </p>
             </Reveal>
+            </div>
           </div>
         </div>
       </section>
@@ -133,7 +164,9 @@ export default function AboutPage() {
       {/* Values */}
       <section aria-labelledby="values-title" className="section-y bg-paper">
         <div className="wrap">
-          <Reveal className="max-w-2xl">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-x-16">
+          <Reveal className="max-w-2xl lg:col-span-7">
+            <p className="eyebrow-accent mb-4">What we stand for</p>
             <h2 id="values-title" className="h-section text-forest-800">
               The values behind every installation.
             </h2>
@@ -141,6 +174,16 @@ export default function AboutPage() {
               We believe the methods used to achieve results are just as important as the results themselves.
             </p>
           </Reveal>
+          <MaskReveal className="relative aspect-[3/4] overflow-hidden rounded-[var(--radius-card)] lg:col-span-4 lg:col-start-9">
+            <Image
+              src={stock.installerFittingPanel.src}
+              alt={stock.installerFittingPanel.alt}
+              fill
+              sizes="(min-width: 1024px) 420px, 100vw"
+              className="object-cover"
+            />
+          </MaskReveal>
+          </div>
           <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
               <Reveal
@@ -163,7 +206,7 @@ export default function AboutPage() {
               style={{ "--i": values.length } as React.CSSProperties}
               className="stack-card flex flex-col justify-end rounded-[var(--radius-card)] bg-forest-800 p-6 text-white sm:p-7"
             >
-              <p className="eyebrow text-solar-400">Our principles</p>
+              <p className="eyebrow text-ember-300">Our principles</p>
               <p className="mt-3 text-[1.15rem] font-semibold leading-snug">
                 Transparency, accountability, integrity and respect.
               </p>
@@ -193,6 +236,7 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
+            <p className="eyebrow-accent mb-4">Leadership</p>
             <h2 id="team-title" className="h-section text-forest-800">
               Engineers, technicians and project managers.
             </h2>
@@ -226,7 +270,6 @@ export default function AboutPage() {
         title="Work with an experienced engineering team."
         body="Tell us about your home, business or facility and we will recommend a power solution sized for it."
         action="Request a Quote"
-        photo={photos.ridge}
       />
     </>
   );

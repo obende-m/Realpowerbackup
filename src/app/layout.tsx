@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, DM_Sans, IBM_Plex_Mono } from "next/font/google";
+import { DM_Sans, IBM_Plex_Mono, Montserrat } from "next/font/google";
 
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { MotionProvider } from "@/components/motion/MotionProvider";
@@ -16,9 +17,9 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-const barlowCondensed = Barlow_Condensed({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
   variable: "--font-heading",
   display: "swap",
 });
@@ -66,7 +67,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-NG" className={`${dmSans.variable} ${barlowCondensed.variable} ${plexMono.variable}`}>
+    <html lang="en-NG" className={`${dmSans.variable} ${montserrat.variable} ${plexMono.variable}`}>
       <body className="min-h-dvh">
         <noscript>
           <style>{`[style*="opacity:0"],[style*="translateY"],[style*="clip-path"]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd()).replace(/</g, "\\u003c") }}
         />
         <MotionProvider>
+          <ScrollToTop />
           <Header />
           <main id="main" tabIndex={-1} className="outline-none">
             {children}

@@ -5,26 +5,34 @@ import Link from "next/link";
 
 import { Reveal } from "@/components/motion/Reveal";
 import { WhatsAppGlyph, WhatsAppLink } from "@/components/ui/primitives";
-import type { Photo } from "@/content/gallery";
-import { photos } from "@/content/gallery";
+import { stock } from "@/content/stock";
 import { company } from "@/content/site";
 
 type CtaBandProps = {
   title?: string;
   body?: string;
   action?: string;
-  photo?: Photo;
 };
 
 export function CtaBand({
   title = "Let’s design a power solution that works for you.",
   body = "Whether you are powering a home, business, institution or large-scale facility, our team is ready to help you find the right energy solution.",
   action = "Request a Quote",
-  photo = photos.largeFlat,
 }: CtaBandProps) {
   return (
-    <section aria-labelledby="cta-title" className="bg-white sm:px-4 sm:pb-4">
-      <div className="relative mx-auto max-w-[1600px] overflow-hidden bg-forest-900 sm:rounded-[20px]">
+    <section aria-labelledby="cta-title">
+      <div className="relative isolate overflow-hidden bg-forest-900">
+        <Image
+          src={stock.arrayRowsBlueSky.src}
+          alt=""
+          fill
+          sizes="(min-width: 1600px) 1600px, 100vw"
+          className="-z-10 object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-950/95 via-forest-950/85 to-forest-950/60"
+        />
         <div className="wrap grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-12">
           <Reveal className="text-white lg:col-span-7">
             <h2 id="cta-title" className="max-w-2xl text-[clamp(2.5rem,5vw,4.3rem)] font-bold leading-[0.98] tracking-[-0.035em]">
@@ -32,7 +40,7 @@ export function CtaBand({
             </h2>
             <p className="mt-6 max-w-xl text-lg text-white/80">{body}</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link href="/contact#quote" className="btn btn-solar">
+              <Link href="/contact#quote" className="btn btn-ember">
                 {action}
                 <ArrowRight className="arrow size-[1.05rem]" aria-hidden="true" />
               </Link>
@@ -50,10 +58,6 @@ export function CtaBand({
               around it.
             </p>
           </Reveal>
-          {/* Desktop only: the photograph sits beside the copy, not under it, and phones skip the download */}
-          <div className="relative hidden aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] lg:col-span-4 lg:col-start-9 lg:block">
-            <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1360px) 400px, 30vw" className="object-cover" />
-          </div>
         </div>
       </div>
     </section>

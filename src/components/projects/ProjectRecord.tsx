@@ -52,7 +52,7 @@ export function ProjectRecord() {
               viewport={{ once: true, margin: "0px 0px -8% 0px" }}
               exit={{ opacity: 0, transition: { duration: 0.15 } }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="group flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 transition-[border-color,box-shadow] duration-500 hover:border-forest-800/25 hover:shadow-[0_24px_48px_-36px_rgba(6,51,31,0.6)] sm:p-7"
+              className="group flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 transition-[border-color,box-shadow] duration-200 hover:border-forest-800/25 hover:shadow-[0_24px_48px_-36px_rgba(6,51,31,0.6)] sm:p-7"
             >
               <div className="flex items-start justify-between gap-4">
                 <span className="icon-tile">
@@ -90,7 +90,7 @@ export function ProjectRecord() {
           <m.li
             layout
             key="cta"
-            className={`flex flex-col justify-between gap-6 rounded-[var(--radius-card)] bg-forest-800 p-7 text-white sm:flex-row sm:items-end sm:p-8 ${mdSpan[shown.length % 2]} ${lgSpan[shown.length % 3]}`}
+            className={`flex flex-col gap-6 self-start rounded-[var(--radius-card)] bg-forest-800 p-7 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8 ${mdSpan[shown.length % 2]} ${lgSpan[shown.length % 3]}`}
           >
             <div>
               <p className="eyebrow text-solar-400">Your project</p>
@@ -98,7 +98,7 @@ export function ProjectRecord() {
                 Planning something similar? Tell us what you need to power.
               </p>
             </div>
-            <Link href="/contact#quote" className="btn btn-solar shrink-0 self-start sm:self-auto">
+            <Link href="/contact#quote" className="btn btn-ember shrink-0 self-start sm:self-auto">
               Request a Quote
               <ArrowRight className="arrow size-4" aria-hidden="true" />
             </Link>

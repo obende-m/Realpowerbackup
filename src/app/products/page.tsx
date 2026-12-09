@@ -7,7 +7,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { PageHero } from "@/components/sections/PageHero";
 import { Icon } from "@/components/ui/Icon";
 import { WhatsAppGlyph, WhatsAppLink } from "@/components/ui/primitives";
-import { photos } from "@/content/gallery";
+import { stock } from "@/content/stock";
 import { productCategories } from "@/content/products";
 import { company } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
@@ -33,8 +33,8 @@ export default function ProductsPage() {
         title="The equipment behind"
         accent="dependable power."
         lede="We supply and install the components of complete solar and backup systems, chosen to suit each site and fitted by engineers who will maintain them."
-        photo={photos.firmanPair}
-        photoPosition="50% 55%"
+        photo={stock.inverterBatteryWall}
+        photoPosition="50% 40%"
       />
 
       {/* Equipment shown in the company's own installations */}
@@ -42,6 +42,7 @@ export default function ProductsPage() {
         <div className="wrap">
           <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
+              <p className="eyebrow-accent mb-4">What we supply</p>
               <h2 id="equipment-title" className="h-section text-forest-800">
                 From the roof to the plant room.
               </h2>
@@ -52,12 +53,12 @@ export default function ProductsPage() {
             </p>
           </Reveal>
 
-          <div className="mt-14 grid gap-5 md:grid-cols-2">
+          <div className="mt-11 grid gap-5 md:grid-cols-2">
             {withPhoto.map((p, i) => (
               <Reveal key={p.id} delay={(i % 2) * 0.08}>
                 <Link
                   href={enquiryHref(p.enquiry, p.title)}
-                  className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-white transition-[border-color,box-shadow] duration-500 hover:border-forest-800/30 hover:shadow-[0_30px_60px_-40px_rgba(6,51,31,0.55)]"
+                  className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-white transition-[border-color,box-shadow] duration-200 hover:border-forest-800/30 hover:shadow-[0_30px_60px_-40px_rgba(6,51,31,0.55)]"
                 >
                   {p.photo && (
                     <div className="relative aspect-[16/10] overflow-hidden bg-forest-900">
@@ -88,7 +89,7 @@ export default function ProductsPage() {
                       </ul>
                       <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-800">
                         Enquire
-                        <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                        <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                       </span>
                     </div>
                   </div>
@@ -103,6 +104,7 @@ export default function ProductsPage() {
       <section aria-labelledby="more-title" className="section-y bg-paper">
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
+            <p className="eyebrow-accent mb-4">Also available</p>
             <h2 id="more-title" className="h-section text-forest-800">
               Protection, storage and lighting.
             </h2>
@@ -113,18 +115,24 @@ export default function ProductsPage() {
           <ul className="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2 lg:col-span-8">
             {withoutPhoto.map((p, i) => (
               <Reveal as="li" key={p.id} delay={(i % 2) * 0.06} className="bg-white">
-                <Link href={enquiryHref(p.enquiry, p.title)} className="group flex h-full flex-col p-7 transition-colors duration-300 hover:bg-forest-800 sm:p-8">
-                  <span className="flex items-start justify-between">
-                    <span className="icon-tile">
-                      <Icon name={p.icon} className="size-6" />
+                <Link
+                  href={enquiryHref(p.enquiry, p.title)}
+                  className="group flex h-full flex-col p-6 transition-colors duration-200 hover:bg-paper/70"
+                >
+                  <span className="flex items-start justify-between gap-4">
+                    <span className="icon-tile [&_svg]:size-8">
+                      <Icon name={p.icon} />
                     </span>
-                    <ArrowUpRight className="size-5 text-mist transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-solar-400" aria-hidden="true" />
+                    <ArrowUpRight
+                      className="size-4 text-mist transition-[transform,color] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ember-500"
+                      aria-hidden="true"
+                    />
                   </span>
-                  <h3 className="mt-6 text-[1.3rem] font-bold tracking-[-0.02em] text-forest-800 transition-colors group-hover:text-white">
+                  <h3 className="mt-5 text-[1.08rem] font-bold tracking-[-0.02em] text-forest-800 transition-colors duration-200 group-hover:text-ember-700">
                     {p.title}
                   </h3>
-                  <p className="mt-2 flex-1 text-[0.96rem] text-slate transition-colors group-hover:text-white/75">{p.description}</p>
-                  <p className="mt-5 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-leaf-600 transition-colors group-hover:text-leaf-300">
+                  <p className="mt-1.5 flex-1 text-[0.93rem] leading-relaxed text-slate">{p.description}</p>
+                  <p className="mt-4 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-leaf-600">
                     {p.uses.join(" · ")}
                   </p>
                 </Link>
@@ -135,9 +143,20 @@ export default function ProductsPage() {
       </section>
 
       {/* Selection help */}
-      <section aria-labelledby="help-title" className="bg-paper pb-[clamp(4.5rem,9vw,8.5rem)]">
-        <div className="wrap">
-          <Reveal className="grid items-center gap-10 rounded-[20px] bg-forest-800 p-8 text-white sm:p-12 lg:grid-cols-12 lg:p-16">
+      <section aria-labelledby="help-title">
+        <div className="relative isolate overflow-hidden bg-forest-900">
+          <Image
+            src={stock.controlCabinet.src}
+            alt=""
+            fill
+            sizes="(min-width: 1600px) 1600px, 100vw"
+            className="-z-10 object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-950/95 via-forest-950/85 to-forest-950/60"
+          />
+          <Reveal className="wrap grid items-center gap-10 py-16 text-white sm:py-20 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <h2 id="help-title" className="text-[clamp(2.3rem,4vw,3.4rem)] font-bold leading-[1] tracking-[-0.035em]">
                 Need help selecting the right system?
@@ -148,7 +167,7 @@ export default function ProductsPage() {
               </p>
             </div>
             <div className="flex flex-col gap-3 lg:col-span-5 lg:items-end">
-              <Link href="/contact?type=Consultancy#quote" className="btn btn-solar w-full sm:w-auto">
+              <Link href="/contact?type=Consultancy#quote" className="btn btn-ember w-full sm:w-auto">
                 Talk to Our Technical Team
               </Link>
               <div className="flex flex-col gap-3 sm:flex-row">

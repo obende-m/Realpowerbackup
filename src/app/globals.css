@@ -16,6 +16,13 @@
   --color-lime-400: #b6e36b;
   --color-solar-400: #f6c233;
   --color-solar-500: #f2b705;
+  /* Warm accent: section eyebrows and primary calls to action */
+  --color-ember-300: #ffa983;
+  --color-ember-400: #f8804f;
+  --color-ember-500: #ee6124;
+  --color-ember-600: #d44e16;
+  /* Text-safe ember: AA on paper and white where the brand tone is not. */
+  --color-ember-700: #b83f0e;
   --color-ink: #111a15;
   --color-slate: #4f5b55;
   --color-mist: #69736d;
@@ -31,18 +38,32 @@
 
   --radius-card: 14px;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion: one signature easing (above) and three durations, nothing else.
+     Quick is interaction feedback and never goes above 200ms; standard moves
+     a component; slow is for scripted reveals that play once. */
+  --dur-quick: 160ms;
+  --dur-standard: 400ms;
+  --dur-slow: 800ms;
 }
 
 :root {
   --wrap: 1280px;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --header-h: 76px;
+  --topbar-h: 0px;
+  --chrome-h: calc(var(--header-h) + var(--topbar-h));
   color-scheme: light;
+}
+
+@media (width >= 64rem) {
+  :root {
+    --topbar-h: 44px;
+  }
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 16px);
+  scroll-padding-top: calc(var(--chrome-h) + 16px);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -59,7 +80,12 @@ html {
   }
 }
 
+html {
+  overflow-x: clip;
+}
+
 body {
+  overflow-x: clip;
   background: #fff;
   color: var(--color-ink);
   font-family: var(--font-sans);
@@ -67,6 +93,13 @@ body {
   line-height: 1.65;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--color-ember-500);
+  accent-color: var(--color-forest-800);
 }
 
 ::selection {
@@ -89,7 +122,7 @@ body {
 }
 
 @utility section-y {
-  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+  padding-block: clamp(3rem, 5.5vw, 5.25rem);
 }
 
 /* ───────────────────────── Type scale ───────────────────────── */
@@ -117,7 +150,7 @@ h1,
 h2,
 blockquote,
 .font-display {
-  letter-spacing: 0.002em;
+  letter-spacing: -0.025em;
 }
 
 @utility display {
@@ -155,6 +188,37 @@ blockquote,
   text-transform: uppercase;
 }
 
+/* Warm label above a section heading: plain, uppercase, widely tracked. */
+@utility eyebrow-accent {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-indent: 0.25em;
+  color: var(--color-ember-700);
+}
+
+/* Wide-tracked uppercase label, no rules, for use over a photograph. */
+@utility eyebrow-wide {
+  display: block;
+  font-weight: 600;
+  font-size: clamp(0.85rem, 1.5vw, 1.25rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-indent: 0.3em;
+}
+
+/* Centred eyebrow + heading + lede, the standard section opener. */
+@utility section-head {
+  margin-inline: auto;
+  max-width: 46rem;
+  text-align: center;
+  & .lede {
+    margin-inline: auto;
+  }
+}
+
 /* ───────────────────────── Buttons ───────────────────────── */
 @utility btn {
   display: inline-flex;
@@ -162,19 +226,20 @@ blockquote,
   justify-content: center;
   gap: 0.6rem;
   min-height: 3.25rem;
-  padding: 0.85rem 1.6rem;
-  border-radius: 999px;
-  font-weight: 650;
-  font-size: 0.98rem;
-  letter-spacing: -0.005em;
+  padding: 0.85rem 2.1rem;
+  border-radius: 2px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   line-height: 1.2;
   white-space: nowrap;
   transition:
-    background-color 0.25s var(--ease-out-soft),
-    color 0.25s var(--ease-out-soft),
-    border-color 0.25s var(--ease-out-soft),
-    transform 0.25s var(--ease-out-soft),
-    box-shadow 0.25s var(--ease-out-soft);
+    background-color var(--dur-quick) var(--ease-out-soft),
+    color var(--dur-quick) var(--ease-out-soft),
+    border-color var(--dur-quick) var(--ease-out-soft),
+    transform var(--dur-quick) var(--ease-out-soft),
+    box-shadow var(--dur-quick) var(--ease-out-soft);
   &:hover {
     transform: translateY(-2px);
   }
@@ -182,7 +247,7 @@ blockquote,
     transform: translateY(0) scale(0.98);
   }
   & svg {
-    transition: transform 0.3s var(--ease-out-soft);
+    transition: transform var(--dur-quick) var(--ease-out-soft);
   }
   &:hover svg.arrow {
     transform: translateX(4px);
@@ -204,6 +269,15 @@ blockquote,
   &:hover {
     background: var(--color-solar-400);
     box-shadow: 0 12px 28px -14px rgb(242 183 5 / 0.75);
+  }
+}
+
+@utility btn-ember {
+  background: var(--color-ember-500);
+  color: var(--color-forest-950);
+  &:hover {
+    background: var(--color-ember-400);
+    box-shadow: 0 14px 30px -14px rgb(238 97 36 / 0.75);
   }
 }
 
@@ -234,7 +308,7 @@ blockquote,
   background-size: 0% 1.5px;
   background-position: 0 100%;
   background-repeat: no-repeat;
-  transition: background-size 0.35s var(--ease-out-soft);
+  transition: background-size 240ms var(--ease-out-soft);
   &:hover,
   &:focus-visible {
     background-size: 100% 1.5px;
@@ -243,7 +317,7 @@ blockquote,
 
 /* Photo zoom inside its frame on hover of the closest .group */
 @utility photo-zoom {
-  transition: transform 0.9s var(--ease-out-soft);
+  transition: transform 520ms var(--ease-out-soft);
   :where(.group):hover & {
     transform: scale(1.035);
   }
@@ -256,7 +330,7 @@ blockquote,
   display: inline-flex;
   isolation: isolate;
   & .logo-img {
-    transition: transform 0.6s var(--ease-out-soft), filter 0.6s var(--ease-out-soft);
+    transition: transform 300ms var(--ease-out-soft), filter 300ms var(--ease-out-soft);
   }
   & .logo-sheen {
     position: absolute;
@@ -308,14 +382,14 @@ blockquote,
   display: inline-flex;
   flex-shrink: 0;
   color: var(--color-leaf-500);
-  transition: transform 0.4s var(--ease-out-soft), color 0.4s;
+  transition: transform var(--dur-quick) var(--ease-out-soft), color var(--dur-quick);
   & svg {
     width: 2.75rem;
     height: 2.75rem;
   }
   :where(.group):hover & {
     transform: translateY(-3px);
-    color: var(--color-solar-500);
+    color: var(--color-ember-500);
   }
 }
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <section className="bg-paper pb-28 pt-[calc(var(--header-h)+6rem)]">
+    <section className="bg-paper pb-28 pt-[calc(var(--chrome-h)+6rem)]">
       <div className="wrap max-w-3xl">
         <h1 className="text-[clamp(2.4rem,5vw,4rem)] font-bold leading-[1.04] tracking-[-0.04em] text-forest-800">
           This page has lost power.

@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { MaskReveal, Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { SectionHead } from "@/components/sections/SectionHead";
 import { Icon, type AnyIconName } from "@/components/ui/Icon";
 import { photos } from "@/content/gallery";
 
@@ -36,16 +37,12 @@ export function WhyChoose() {
   return (
     <section aria-labelledby="why-title" className="section-y bg-white">
       <div className="wrap">
-        <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <h2 id="why-title" className="h-section text-forest-800">
-              The experience to get it right the first time.
-            </h2>
-          </div>
-          <p className="lede lg:col-span-5">
-            A power system is a long-term investment. We design it properly, install it neatly and stand behind it.
-          </p>
-        </Reveal>
+        <SectionHead
+          id="why-title"
+          eyebrow="Why Real Power"
+          title="The experience to get it right the first time."
+          lede="A power system is a long-term investment. We design it properly, install it neatly and stand behind it."
+        />
 
         <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="flex flex-col gap-5 lg:col-span-6">
@@ -77,7 +74,7 @@ export function WhyChoose() {
 
           <Stagger as="ul" gap={0.09} className="flex flex-col justify-between border-t border-line lg:col-span-6">
             {reasons.map((r) => (
-              <StaggerItem as="li" from="right" key={r.title} className="group flex gap-5 border-b border-line py-6">
+              <StaggerItem as="li" from="up" key={r.title} className="group flex gap-5 border-b border-line py-6">
                 <span className="icon-tile">
                   <Icon name={r.icon} className="size-6" />
                 </span>
